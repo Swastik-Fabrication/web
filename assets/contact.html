@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Contact Us | Swastik Fabrication - Vinod Kumawat</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter, Plus Jakarta Sans & Oswald -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                        arch: ['Oswald', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#0B0D10',
+                        steel: {
+                            950: '#090D16',
+                            900: '#151921',
+                            800: '#1E293B',
+                            700: '#334155',
+                        },
+                        gold: {
+                            400: '#F59E0B',
+                            500: '#D4AF37',
+                            600: '#B8962E',
+                        },
+                        silver: '#E2E8F0',
+                        brand: {
+                            amber: '#F59E0B',
+                            whatsapp: '#25D366',
+                            whatsappDark: '#1DA851',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 4s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'shimmer': 'shimmer 2.5s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-6px)' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-200% 0' },
+                            '100%': { backgroundPosition: '200% 0' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Hide scrollbars for horizontal mobile app strips */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Architectural Brushed Steel Glassmorphism */
+        .steel-glass {
+            background: rgba(21, 25, 33, 0.82);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .gold-border-glow {
+            border: 1px solid rgba(212, 175, 55, 0.28);
+            box-shadow: 0 12px 40px -10px rgba(0, 0, 0, 0.7), 0 0 24px rgba(212, 175, 55, 0.08);
+        }
+
+        /* Native Mobile App Bottom Navigation Bar */
+        .app-bottom-nav {
+            background: rgba(11, 13, 16, 0.95);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.55);
+        }
+
+        /* Subtle Architectural Blueprint Grid Background */
+        .blueprint-grid {
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 36px 36px;
+        }
+
+        /* Smooth Scroll Reveal */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-up.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Safe Bottom Padding for Mobile Bottom Bar */
+        body {
+            padding-bottom: 80px;
+        }
+        @media (min-width: 768px) {
+            body {
+                padding-bottom: 0;
+            }
+        }
+    </style>
+</head>
+<body class="bg-obsidian text-silver antialiased selection:bg-amber-500 selection:text-obsidian overflow-x-hidden blueprint-grid">
+
+    <!-- ==================== DESKTOP & MOBILE TOP APP HEADER ==================== -->
+    <header id="top-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-obsidian/90 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="../index.html" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 md:w-11 md:h-11 rounded-xl bg-gradient-to-br from-amber-400 via-gold-500 to-amber-600 flex items-center justify-center shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-transform">
+                    <svg class="w-6 h-6 text-obsidian" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3v18M3 12h18"/>
+                        <path d="M12 3h6M12 21H6M3 12V6M21 12v6"/>
+                        <circle cx="12" cy="12" r="2.5" fill="currentColor"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-display font-extrabold text-lg md:text-xl tracking-tight text-white block leading-none">
+                        SWASTIK <span class="text-amber-400">FABRICATION</span>
+                    </span>
+                    <span class="text-[10px] md:text-xs font-medium tracking-widest uppercase text-slate-400 block mt-0.5">
+                        Aluminium & Steel Engineering
+                    </span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Links (Contact Us Active) -->
+            <nav class="hidden md:flex items-center gap-8">
+                <a href="../index.html" class="text-sm font-semibold text-slate-300 hover:text-amber-400 transition-colors">Home</a>
+                <a href="gallery.html" class="text-sm font-semibold text-slate-300 hover:text-amber-400 transition-colors">Gallery</a>
+                <a href="service.html" class="text-sm font-semibold text-slate-300 hover:text-amber-400 transition-colors">Service</a>
+                <a href="contact.html" aria-current="page" class="text-sm font-bold text-amber-400 relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-amber-400 after:rounded-full">Contact Us</a>
+            </nav>
+
+            <!-- Action Buttons (Desktop & Mobile Quick App Actions) -->
+            <div class="flex items-center gap-2.5">
+                <a href="tel:+919799172688" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-slate-200 transition-all">
+                    <i class="fa-solid fa-phone text-amber-400"></i>
+                    <span>9799172688</span>
+                </a>
+                <!-- Mobile 1-Tap Call Icon -->
+                <a href="tel:+919799172688" aria-label="Call Vinod Kumawat" class="sm:hidden w-9 h-9 rounded-full bg-white/10 border border-white/10 flex items-center justify-center text-amber-400 active:scale-95 transition">
+                    <i class="fa-solid fa-phone text-sm"></i>
+                </a>
+                <!-- Direct WhatsApp Header Button -->
+                <button onclick="openWhatsAppGeneral()" class="inline-flex items-center gap-2 px-3.5 py-2 md:px-5 md:py-2.5 rounded-xl bg-brand-whatsapp hover:bg-brand-whatsappDark text-obsidian font-bold text-xs md:text-sm shadow-lg shadow-emerald-500/20 active:scale-95 transition-all">
+                    <i class="fa-brands fa-whatsapp text-base md:text-lg"></i>
+                    <span class="hidden xs:inline sm:inline">WhatsApp</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== NATIVE MOBILE APP BOTTOM NAVIGATION BAR ==================== -->
+    <nav aria-label="Mobile App Navigation" class="md:hidden fixed bottom-0 left-0 right-0 z-50 app-bottom-nav border-t border-white/10 px-2 py-1.5">
+        <div class="grid grid-cols-4 gap-1 max-w-md mx-auto">
+            <a href="../index.html" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 hover:text-white active:scale-95 transition-all">
+                <div class="w-8 h-6 rounded-full flex items-center justify-center mb-0.5">
+                    <i class="fa-solid fa-house text-sm"></i>
+                </div>
+                <span class="text-[11px] font-medium tracking-tight">Home</span>
+            </a>
+            <a href="gallery.html" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 hover:text-white active:scale-95 transition-all">
+                <div class="w-8 h-6 rounded-full flex items-center justify-center mb-0.5">
+                    <i class="fa-solid fa-images text-sm"></i>
+                </div>
+                <span class="text-[11px] font-medium tracking-tight">Gallery</span>
+            </a>
+            <a href="service.html" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 hover:text-white active:scale-95 transition-all">
+                <div class="w-8 h-6 rounded-full flex items-center justify-center mb-0.5">
+                    <i class="fa-solid fa-compass-drafting text-sm"></i>
+                </div>
+                <span class="text-[11px] font-medium tracking-tight">Service</span>
+            </a>
+            <a href="contact.html" aria-current="page" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-amber-400 active:scale-95 transition-all">
+                <div class="w-9 h-6 rounded-full flex items-center justify-center bg-amber-500/20 border border-amber-400/30 mb-0.5 shadow-sm shadow-amber-500/20">
+                    <i class="fa-solid fa-headset text-sm"></i>
+                </div>
+                <span class="text-[11px] font-bold tracking-tight">Contact Us</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- ==================== PAGE HEADER BREADCRUMB & STATUS BAR ==================== -->
+    <section class="pt-20 md:pt-28 pb-4 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
+            <div class="flex items-center gap-2 text-xs text-slate-400">
+                <a href="../index.html" class="hover:text-amber-400 transition">Home</a>
+                <i class="fa-solid fa-chevron-right text-[10px] text-slate-600"></i>
+                <span class="text-amber-400 font-semibold">Contact Us & Portfolio</span>
+            </div>
+            <!-- Live IST Workshop Working Hours Status Badge -->
+            <div id="workshop-status-badge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-steel-900 border border-white/10 text-xs font-semibold">
+                <span id="status-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span id="status-text" class="text-slate-200">Workshop Hours: 9:00 AM – 6:00 PM</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 1. PERSONAL PORTFOLIO & PROPRIETOR PROFILE HERO ==================== -->
+    <section id="proprietor-profile" class="py-6 md:py-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="steel-glass gold-border-glow rounded-3xl p-6 sm:p-8 lg:p-10 relative overflow-hidden">
+            <!-- Decorative Industrial Corner Glow -->
+            <div class="absolute -top-24 -right-24 w-72 h-72 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-sky-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                <!-- Left Column: Proprietor Portrait & Experience Badge -->
+                <div class="lg:col-span-4 flex flex-col items-center text-center">
+                    <div class="relative group">
+                        <!-- Outer Metallic Ring -->
+                        <div class="w-48 h-48 sm:w-56 sm:h-56 rounded-3xl p-1.5 bg-gradient-to-br from-amber-400 via-gold-500 to-slate-700 shadow-2xl shadow-amber-500/15">
+                            <div class="w-full h-full rounded-[20px] overflow-hidden bg-steel-900 relative">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=85"
+                                     onerror="this.src='https://placehold.co/500x500/151921/D4AF37?text=Vinod+Kumawat'"
+                                     alt="Vinod Kumawat - Founder of Swastik Fabrication"
+                                     class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute inset-0 bg-gradient-to-t from-obsidian/70 via-transparent to-transparent"></div>
+                            </div>
+                        </div>
+
+                        <!-- Floating 9 Years Experience Badge -->
+                        <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-400 to-gold-500 text-obsidian font-extrabold text-xs shadow-xl flex items-center gap-1.5">
+                            <i class="fa-solid fa-medal"></i>
+                            <span>9+ Years Experience</span>
+                        </div>
+                    </div>
+
+                    <!-- Mini Craftsmanship Highlights -->
+                    <div class="grid grid-cols-3 gap-2 w-full max-w-xs mt-7">
+                        <div class="p-2.5 rounded-2xl bg-white/5 border border-white/10">
+                            <div class="font-arch font-bold text-lg sm:text-xl text-amber-400">9+ YRS</div>
+                            <div class="text-[10px] text-slate-400 uppercase tracking-wider">Experience</div>
+                        </div>
+                        <div class="p-2.5 rounded-2xl bg-white/5 border border-white/10">
+                            <div class="font-arch font-bold text-lg sm:text-xl text-white">550+</div>
+                            <div class="text-[10px] text-slate-400 uppercase tracking-wider">Projects</div>
+                        </div>
+                        <div class="p-2.5 rounded-2xl bg-white/5 border border-white/10">
+                            <div class="font-arch font-bold text-lg sm:text-xl text-emerald-400">100%</div>
+                            <div class="text-[10px] text-slate-400 uppercase tracking-wider">Precision</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Vinod Kumawat Details, Location, Hours & Instant Actions -->
+                <div class="lg:col-span-8 space-y-6">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-bold uppercase tracking-wider mb-3">
+                            <i class="fa-solid fa-user-tie"></i> Founder & Lead Fabrication Specialist
+                        </div>
+                        <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight">
+                            Vinod <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-gold-500 to-amber-500">Kumawat</span>
+                        </h1>
+                        <p class="text-slate-300 text-sm sm:text-base mt-2.5 leading-relaxed max-w-2xl">
+                            Proprietor of <strong class="text-white">Swastik Fabrication</strong> with <strong class="text-amber-400">9 years of hands-on expertise</strong> in architectural Aluminium Windows & Doors, Grade 304 Stainless Steel Railings, Waterproof ACP Almirahs, and Heavy CNC Steel Gates across Neem Ka Thana & Sikar district.
+                        </p>
+                    </div>
+
+                    <!-- Structured Personal & Workshop Info Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <!-- Card 1: Mobile Number with 1-Tap Call & Copy -->
+                        <div class="p-4 rounded-2xl bg-obsidian/70 border border-white/10 hover:border-amber-400/40 transition-all flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-11 h-11 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0 text-lg">
+                                    <i class="fa-solid fa-phone-volume"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold block">Direct Mobile & WhatsApp</span>
+                                    <a href="tel:+919799172688" class="font-arch font-bold text-xl text-white hover:text-amber-400 transition tracking-wide">
+                                        +91 97991 72688
+                                    </a>
+                                </div>
+                            </div>
+                            <button onclick="copyPhoneNumber()" aria-label="Copy Mobile Number" title="Copy Number" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-amber-500 hover:text-obsidian text-slate-300 flex items-center justify-center transition active:scale-90">
+                                <i class="fa-regular fa-copy text-sm"></i>
+                            </button>
+                        </div>
+
+                        <!-- Card 2: Working Experience -->
+                        <div class="p-4 rounded-2xl bg-obsidian/70 border border-white/10 hover:border-sky-400/40 transition-all flex items-center gap-3.5">
+                            <div class="w-11 h-11 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0 text-lg">
+                                <i class="fa-solid fa-briefcase"></i>
+                            </div>
+                            <div>
+                                <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold block">Working Experience</span>
+                                <span class="font-display font-bold text-base sm:text-lg text-white">9 Years Master Craftsmanship</span>
+                                <span class="text-[11px] text-slate-400 block">Aluminium, SS 304, ACP & MS Works</span>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: Workshop Location -->
+                        <div class="p-4 rounded-2xl bg-obsidian/70 border border-white/10 hover:border-emerald-400/40 transition-all flex items-center gap-3.5">
+                            <div class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0 text-lg">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold block">Workshop Location</span>
+                                <span class="font-display font-bold text-sm sm:text-base text-white">332713, Neem Ka Thana</span>
+                                <span class="text-xs text-slate-300 block">District Sikar, Rajasthan, India</span>
+                            </div>
+                        </div>
+
+                        <!-- Card 4: Working Hours -->
+                        <div class="p-4 rounded-2xl bg-obsidian/70 border border-white/10 hover:border-purple-400/40 transition-all flex items-center gap-3.5">
+                            <div class="w-11 h-11 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center shrink-0 text-lg">
+                                <i class="fa-solid fa-clock"></i>
+                            </div>
+                            <div>
+                                <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold block">Working Hours</span>
+                                <span class="font-display font-bold text-base sm:text-lg text-white">9:00 AM – 6:00 PM</span>
+                                <span class="text-[11px] text-slate-400 block">Monday to Saturday (Site Visits Available)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Primary App Action Buttons -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+                        <a href="tel:+919799172688" class="flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-gold-500 hover:from-amber-300 hover:to-amber-400 text-obsidian font-extrabold text-sm shadow-lg shadow-amber-500/20 active:scale-95 transition-all">
+                            <i class="fa-solid fa-phone"></i>
+                            <span>Call Vinod Kumawat</span>
+                        </a>
+                        <button onclick="openWhatsAppGeneral()" class="flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-brand-whatsapp hover:bg-brand-whatsappDark text-obsidian font-extrabold text-sm shadow-lg shadow-emerald-500/20 active:scale-95 transition-all">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>Chat on WhatsApp</span>
+                        </button>
+                        <a href="#whatsapp-query-section" class="flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-bold text-sm active:scale-95 transition-all">
+                            <i class="fa-solid fa-file-pen text-amber-400"></i>
+                            <span>Send Product Query</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 2. GOOGLE MAP WORKSHOP LOCATION SECTION ==================== -->
+    <section id="workshop-map" class="py-10 md:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 reveal-up">
+            <div>
+                <span class="text-amber-400 font-bold text-xs uppercase tracking-widest flex items-center gap-2">
+                    <span class="w-6 h-0.5 bg-amber-400"></span> Find Our Workshop
+                </span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white mt-2">
+                    Workshop Location on <span class="text-amber-400">Google Maps</span>
+                </h2>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=Swastik+Fabrication+Neem+Ka+Thana+Sikar+Rajasthan+332713"
+               target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-amber-500/15 hover:bg-amber-500 text-amber-300 hover:text-obsidian border border-amber-400/30 font-bold text-xs sm:text-sm transition-all self-start md:self-auto">
+                <i class="fa-solid fa-diamond-turn-right"></i>
+                <span>Open in Google Maps App</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+            </a>
+        </div>
+
+        <div class="steel-glass rounded-3xl overflow-hidden border border-white/10 shadow-2xl reveal-up">
+            <div class="grid grid-cols-1 lg:grid-cols-12">
+                <!-- Left Address & Landmark Panel -->
+                <div class="lg:col-span-4 p-6 sm:p-8 flex flex-col justify-between bg-steel-900/90 border-b lg:border-b-0 lg:border-r border-white/10 space-y-6">
+                    <div class="space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 text-xs font-bold">
+                            <i class="fa-solid fa-location-crosshairs"></i> PIN Code: 332713
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white">Swastik Fabrication Workshop</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            <strong class="text-white">Address:</strong><br>
+                            332713, Neem Ka Thana,<br>
+                            District Sikar, Rajasthan, India
+                        </p>
+                        <div class="pt-2 space-y-2.5 text-xs text-slate-400 border-t border-white/10">
+                            <div class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-user-check text-amber-400 w-4"></i>
+                                <span>Proprietor: <strong class="text-slate-200">Vinod Kumawat</strong></span>
+                            </div>
+                            <div class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-clock text-amber-400 w-4"></i>
+                                <span>Timing: <strong class="text-slate-200">9:00 AM to 6:00 PM</strong></span>
+                            </div>
+                            <div class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-truck-fast text-amber-400 w-4"></i>
+                                <span>Service Area: Neem Ka Thana, Sikar, Kotputli & Nearby</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2.5">
+                        <a href="https://www.google.com/maps/search/?api=1&query=Neem+Ka+Thana+Sikar+Rajasthan+332713"
+                           target="_blank" rel="noopener noreferrer"
+                           class="w-full py-3.5 px-4 rounded-xl bg-white text-obsidian hover:bg-amber-400 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg transition-all">
+                            <i class="fa-solid fa-map-location-dot text-base"></i>
+                            <span>Get Turn-by-Turn Directions</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Embedded Google Map Iframe -->
+                <div class="lg:col-span-8 relative min-h-[320px] sm:min-h-[400px] bg-steel-950">
+                    <iframe
+                        title="Swastik Fabrication Location - Neem Ka Thana, Sikar, Rajasthan 332713"
+                        src="https://maps.google.com/maps?q=Neem%20Ka%20Thana,%20Sikar,%20Rajasthan%20332713&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                        class="w-full h-full min-h-[320px] sm:min-h-[400px] border-0 filter contrast-105"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. INTERACTIVE WHATSAPP QUERY SECTION ==================== -->
+    <section id="whatsapp-query-section" class="py-10 md:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="steel-glass gold-border-glow rounded-3xl p-6 sm:p-8 lg:p-10 reveal-up">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Left Form & Quick Preset Chips -->
+                <div class="lg:col-span-7 space-y-5">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-bold uppercase tracking-wider">
+                            <i class="fa-brands fa-whatsapp"></i> Direct WhatsApp Inquiry
+                        </span>
+                        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white mt-2">
+                            Send Your Query to <span class="text-amber-400">Vinod Kumawat</span>
+                        </h2>
+                        <p class="text-slate-400 text-xs sm:text-sm mt-1">
+                            Tap a quick topic below or customize your requirement. Your message will open automatically in WhatsApp (<strong class="text-slate-200">9799172688</strong>).
+                        </p>
+                    </div>
+
+                    <!-- 1-Tap Quick Query Preset Chips -->
+                    <div>
+                        <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Quick 1-Tap Inquiry Topics:</span>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="applyQuickPreset('Book Free Site Measurement', 'Please schedule a site visit at my location for exact measurements and quotation.')"
+                                    class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-amber-500/20 border border-white/10 hover:border-amber-400/50 text-xs font-semibold text-slate-200 transition active:scale-95">
+                                <i class="fa-solid fa-ruler-combined text-amber-400 mr-1.5"></i>Free Site Measurement
+                            </button>
+                            <button type="button" onclick="applyQuickPreset('Aluminium Windows & Doors Rate', 'Please share latest per sq.ft. rates and catalog for Jindal/Domal aluminium sliding windows.')"
+                                    class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-amber-500/20 border border-white/10 hover:border-amber-400/50 text-xs font-semibold text-slate-200 transition active:scale-95">
+                                <i class="fa-solid fa-window-maximize text-sky-400 mr-1.5"></i>Aluminium Rates
+                            </button>
+                            <button type="button" onclick="applyQuickPreset('SS 304 Railing & Glass Work', 'Looking for stainless steel 304 staircase / balcony railing designs and price estimate.')"
+                                    class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-amber-500/20 border border-white/10 hover:border-amber-400/50 text-xs font-semibold text-slate-200 transition active:scale-95">
+                                <i class="fa-solid fa-stairs text-emerald-400 mr-1.5"></i>SS 304 Railings
+                            </button>
+                            <button type="button" onclick="applyQuickPreset('ACP Almirah & Modular Kitchen', 'Need waterproof aluminium & ACP sheet almirah / modular kitchen quotation.')"
+                                    class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-amber-500/20 border border-white/10 hover:border-amber-400/50 text-xs font-semibold text-slate-200 transition active:scale-95">
+                                <i class="fa-solid fa-kitchen-set text-purple-400 mr-1.5"></i>ACP Almirah
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Form -->
+                    <form id="vinod-whatsapp-form" class="space-y-4 pt-1">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="q-name" class="block text-xs font-semibold text-slate-300 mb-1.5">Your Name *</label>
+                                <input id="q-name" type="text" required placeholder="Enter your name" oninput="updateLivePreview()"
+                                       class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-white/10 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-amber-400 transition">
+                            </div>
+                            <div>
+                                <label for="q-location" class="block text-xs font-semibold text-slate-300 mb-1.5">Village / City / Area *</label>
+                                <input id="q-location" type="text" required placeholder="e.g. Neem Ka Thana / Sikar" oninput="updateLivePreview()"
+                                       class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-white/10 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-amber-400 transition">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="q-category" class="block text-xs font-semibold text-slate-300 mb-1.5">Fabrication Work Type</label>
+                                <select id="q-category" onchange="updateLivePreview()"
+                                        class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-white/10 text-white text-sm focus:outline-none focus:border-amber-400 transition">
+                                    <option value="Aluminium Doors & Windows">Aluminium Doors & Windows</option>
+                                    <option value="Stainless Steel 304 Railings">Stainless Steel 304 Railings</option>
+                                    <option value="ACP Almirah & Modular Kitchen">ACP Almirah & Modular Kitchen</option>
+                                    <option value="CNC Designer Main Gate & Grills">CNC Designer Main Gate & Grills</option>
+                                    <option value="ACP Elevation & Roofing Shed">ACP Elevation & Roofing Shed</option>
+                                    <option value="Book Free Site Measurement">Book Free Site Measurement</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="q-size" class="block text-xs font-semibold text-slate-300 mb-1.5">Approx. Quantity / Size (Optional)</label>
+                                <input id="q-size" type="text" placeholder="e.g. 4 Windows, 1 Main Gate" oninput="updateLivePreview()"
+                                       class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-white/10 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-amber-400 transition">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="q-notes" class="block text-xs font-semibold text-slate-300 mb-1.5">Additional Message</label>
+                            <textarea id="q-notes" rows="3" placeholder="Write any specific design, color, or measurement details..." oninput="updateLivePreview()"
+                                      class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-white/10 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-amber-400 transition"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 px-6 rounded-2xl bg-brand-whatsapp hover:bg-brand-whatsappDark text-obsidian font-extrabold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-xl shadow-emerald-500/20 active:scale-95 transition-all">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>Open WhatsApp & Send to +91 97991 72688</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Right Live WhatsApp Chat Bubble Preview -->
+                <div class="lg:col-span-5">
+                    <div class="rounded-2xl overflow-hidden border border-white/15 bg-[#0B141A] shadow-2xl">
+                        <!-- Simulated WhatsApp Header -->
+                        <div class="bg-[#202C33] px-4 py-3 flex items-center justify-between border-b border-white/10">
+                            <div class="flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 text-obsidian font-extrabold text-xs flex items-center justify-center">
+                                    VK
+                                </div>
+                                <div>
+                                    <div class="text-xs font-bold text-white flex items-center gap-1">
+                                        <span>Vinod Kumawat (Swastik Fab.)</span>
+                                        <i class="fa-solid fa-circle-check text-emerald-400 text-[11px]"></i>
+                                    </div>
+                                    <div class="text-[10px] text-emerald-400">+91 97991 72688 • Online</div>
+                                </div>
+                            </div>
+                            <i class="fa-brands fa-whatsapp text-emerald-400 text-lg"></i>
+                        </div>
+
+                        <!-- Simulated Chat Preview Body -->
+                        <div class="p-4 sm:p-5 space-y-3 min-h-[240px] flex flex-col justify-between bg-[radial-gradient(#1f2c34_1px,transparent_1px)] [background-size:16px_16px]">
+                            <div class="self-start max-w-[85%] rounded-2xl rounded-tl-none bg-[#202C33] text-slate-200 p-3 text-xs leading-relaxed shadow">
+                                Namaste! Welcome to <strong class="text-amber-400">Swastik Fabrication</strong> (Neem Ka Thana). How can we help with your Aluminium or Steel work today?
+                            </div>
+
+                            <!-- Live Outgoing Preview Bubble -->
+                            <div class="self-end max-w-[92%] rounded-2xl rounded-tr-none bg-[#005C4B] text-white p-3.5 text-xs leading-relaxed shadow-md">
+                                <div class="text-[10px] uppercase tracking-wider text-emerald-200 font-bold mb-1">Live Auto-Typed Message Preview:</div>
+                                <pre id="live-wa-preview" class="whitespace-pre-wrap font-sans text-xs text-white/95"></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. SOCIAL MEDIA & DIGITAL PRESENCE SECTION ==================== -->
+    <section id="social-media" class="py-10 md:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10 reveal-up">
+            <span class="text-amber-400 font-bold text-xs uppercase tracking-widest">Stay Connected</span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white mt-2">
+                Follow <span class="text-amber-400">Swastik Fabrication</span> Online
+            </h2>
+            <p class="text-slate-400 text-xs sm:text-sm mt-2">
+                Watch live workshop videos, completed house installations in Neem Ka Thana & Sikar, and latest architectural gate & window designs.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 reveal-up">
+            <!-- WhatsApp Business Card -->
+            <a href="https://wa.me/919799172688?text=Hello%20Vinod%20Ji%2C%20I%20saw%20Swastik%20Fabrication%20online%20and%20want%20to%20connect." target="_blank" rel="noopener noreferrer"
+               class="group steel-glass rounded-2xl p-5 hover:border-emerald-400/60 transition-all duration-300 flex flex-col items-center text-center">
+                <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 text-emerald-400 group-hover:bg-brand-whatsapp group-hover:text-obsidian flex items-center justify-center text-2xl mb-4 transition-all group-hover:scale-110">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </div>
+                <h3 class="font-display font-bold text-base text-white">WhatsApp Direct</h3>
+                <p class="text-xs text-slate-400 mt-1">9799172688 • Catalog & Instant Chat</p>
+                <span class="mt-3 text-[11px] font-bold text-emerald-400 group-hover:underline">Message Now →</span>
+            </a>
+
+            <!-- Instagram Card -->
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"
+               class="group steel-glass rounded-2xl p-5 hover:border-pink-500/60 transition-all duration-300 flex flex-col items-center text-center">
+                <div class="w-14 h-14 rounded-2xl bg-pink-500/15 text-pink-400 group-hover:bg-gradient-to-tr group-hover:from-amber-500 group-hover:via-pink-500 group-hover:to-purple-600 group-hover:text-white flex items-center justify-center text-2xl mb-4 transition-all group-hover:scale-110">
+                    <i class="fa-brands fa-instagram"></i>
+                </div>
+                <h3 class="font-display font-bold text-base text-white">Instagram Reels</h3>
+                <p class="text-xs text-slate-400 mt-1">Modern Windows & Railing Showcases</p>
+                <span class="mt-3 text-[11px] font-bold text-pink-400 group-hover:underline">Follow Profile →</span>
+            </a>
+
+            <!-- Facebook Card -->
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"
+               class="group steel-glass rounded-2xl p-5 hover:border-blue-500/60 transition-all duration-300 flex flex-col items-center text-center">
+                <div class="w-14 h-14 rounded-2xl bg-blue-500/15 text-blue-400 group-hover:bg-blue-600 group-hover:text-white flex items-center justify-center text-2xl mb-4 transition-all group-hover:scale-110">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </div>
+                <h3 class="font-display font-bold text-base text-white">Facebook Page</h3>
+                <p class="text-xs text-slate-400 mt-1">Daily Site Photos & Customer Reviews</p>
+                <span class="mt-3 text-[11px] font-bold text-blue-400 group-hover:underline">Visit Page →</span>
+            </a>
+
+            <!-- YouTube Card -->
+            <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"
+               class="group steel-glass rounded-2xl p-5 hover:border-red-500/60 transition-all duration-300 flex flex-col items-center text-center">
+                <div class="w-14 h-14 rounded-2xl bg-red-500/15 text-red-400 group-hover:bg-red-600 group-hover:text-white flex items-center justify-center text-2xl mb-4 transition-all group-hover:scale-110">
+                    <i class="fa-brands fa-youtube"></i>
+                </div>
+                <h3 class="font-display font-bold text-base text-white">YouTube Channel</h3>
+                <p class="text-xs text-slate-400 mt-1">Full Gate & Kitchen Walkthroughs</p>
+                <span class="mt-3 text-[11px] font-bold text-red-400 group-hover:underline">Watch Videos →</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- ==================== MATCHING FOOTER WITH ALL PAGE LINKS, SOCIAL MEDIA & GOOGLE MAP ==================== -->
+    <footer class="bg-obsidian border-t border-white/10 pt-14 pb-10 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+                <!-- Col 1: Brand & Social Media Links -->
+                <div class="lg:col-span-4 space-y-4">
+                    <a href="../index.html" class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center">
+                            <svg class="w-6 h-6 text-obsidian" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 3v18M3 12h18"/>
+                                <path d="M12 3h6M12 21H6M3 12V6M21 12v6"/>
+                                <circle cx="12" cy="12" r="2.5" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="font-display font-extrabold text-lg text-white block leading-none">SWASTIK <span class="text-amber-400">FABRICATION</span></span>
+                            <span class="text-[11px] text-slate-400 block mt-0.5">Prop. Vinod Kumawat • 9+ Years Exp.</span>
+                        </div>
+                    </a>
+                    <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">
+                        Trusted specialists in modern aluminium architectural windows, SS 304 glass railings, ACP modular almirahs, CNC laser-cut gates, and heavy structural fabrication in Neem Ka Thana, Sikar.
+                    </p>
+                    <!-- Social Media Icons -->
+                    <div class="flex items-center gap-3 pt-1">
+                        <a href="https://wa.me/919799172688" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-brand-whatsapp hover:text-obsidian text-slate-300 flex items-center justify-center transition-all">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                        </a>
+                        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-pink-600 hover:text-white text-slate-300 flex items-center justify-center transition-all">
+                            <i class="fa-brands fa-instagram text-lg"></i>
+                        </a>
+                        <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-blue-600 hover:text-white text-slate-300 flex items-center justify-center transition-all">
+                            <i class="fa-brands fa-facebook-f text-base"></i>
+                        </a>
+                        <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-red-600 hover:text-white text-slate-300 flex items-center justify-center transition-all">
+                            <i class="fa-brands fa-youtube text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Col 2: Quick Pages Links -->
+                <div class="lg:col-span-2 space-y-3">
+                    <h4 class="font-display font-bold text-sm uppercase tracking-wider text-white">Quick Pages</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="../index.html" class="hover:text-amber-400 transition-colors flex items-center gap-2"><i class="fa-solid fa-angle-right text-xs text-amber-400"></i> Home</a></li>
+                        <li><a href="gallery.html" class="hover:text-amber-400 transition-colors flex items-center gap-2"><i class="fa-solid fa-angle-right text-xs text-amber-400"></i> Gallery</a></li>
+                        <li><a href="service.html" class="hover:text-amber-400 transition-colors flex items-center gap-2"><i class="fa-solid fa-angle-right text-xs text-amber-400"></i> Service</a></li>
+                        <li><a href="contact.html" class="text-amber-400 font-semibold flex items-center gap-2"><i class="fa-solid fa-angle-right text-xs text-amber-400"></i> Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Fabrication Range -->
+                <div class="lg:col-span-3 space-y-3">
+                    <h4 class="font-display font-bold text-sm uppercase tracking-wider text-white">Fabrication Range</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="gallery.html" class="hover:text-amber-400 transition-colors">Jindal Aluminium Windows</a></li>
+                        <li><a href="gallery.html" class="hover:text-amber-400 transition-colors">SS 304 Glass Railings</a></li>
+                        <li><a href="gallery.html" class="hover:text-amber-400 transition-colors">ACP Modular Almirahs</a></li>
+                        <li><a href="gallery.html" class="hover:text-amber-400 transition-colors">CNC Designer Main Gates</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Google Map Card & Direct Contact -->
+                <div class="lg:col-span-3 space-y-3">
+                    <h4 class="font-display font-bold text-sm uppercase tracking-wider text-white">Workshop & Google Maps</h4>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Neem+Ka+Thana+Sikar+Rajasthan+332713" target="_blank" rel="noopener noreferrer"
+                       class="block group relative rounded-2xl overflow-hidden border border-white/15 bg-steel-900 p-4 hover:border-amber-400/60 transition-all">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-400">
+                                <i class="fa-solid fa-map-location-dot"></i> Google Maps
+                            </span>
+                            <span class="text-[11px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-semibold">9 AM – 6 PM</span>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            332713, Neem Ka Thana, Sikar, Rajasthan
+                        </p>
+                        <div class="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between text-xs font-bold text-white group-hover:text-amber-400 transition-colors">
+                            <span>Get Directions</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </div>
+                    </a>
+                    <div class="text-xs text-slate-400 pt-1 flex items-center gap-2">
+                        <i class="fa-solid fa-phone-volume text-amber-400"></i>
+                        <a href="tel:+919799172688" class="hover:text-white font-semibold">+91 97991 72688 (Vinod Kumawat)</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright Row -->
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+                <p>© <span id="year"></span> Swastik Fabrication. Proprietor: Vinod Kumawat. All Rights Reserved.</p>
+                <p>332713, Neem Ka Thana, Sikar, Rajasthan</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== FLOATING WHATSAPP ACTION BUTTON (DESKTOP & TABLET) ==================== -->
+    <button onclick="openWhatsAppGeneral()" aria-label="Chat on WhatsApp" class="hidden md:flex fixed bottom-6 right-6 z-40 items-center gap-2.5 px-4 py-3.5 rounded-full bg-brand-whatsapp hover:bg-brand-whatsappDark text-obsidian font-extrabold text-sm shadow-2xl shadow-emerald-500/30 animate-float transition-all">
+        <i class="fa-brands fa-whatsapp text-2xl"></i>
+        <span>Chat with Vinod</span>
+    </button>
+
+    <!-- ==================== CUSTOM TOAST NOTIFICATION ==================== -->
+    <div id="toast-notification" class="fixed bottom-24 md:bottom-8 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+        <div class="px-4 py-2.5 rounded-full bg-steel-900 border border-amber-400/50 text-white text-xs font-bold shadow-2xl flex items-center gap-2">
+            <i class="fa-solid fa-circle-check text-emerald-400"></i>
+            <span id="toast-message">Mobile number copied!</span>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        const WHATSAPP_NUMBER = "919799172688";
+
+        /**
+         * Opens general WhatsApp inquiry addressed to Vinod Kumawat
+         */
+        function openWhatsAppGeneral() {
+            const msg = `Namaste *Vinod Kumawat* Ji (*Swastik Fabrication*)! 👋\nI visited your Contact page and would like to discuss Aluminium / Steel fabrication work.`;
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+        }
+
+        /**
+         * Copies phone number with fallback & custom toast feedback
+         */
+        function copyPhoneNumber() {
+            const phone = "9799172688";
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(phone).then(() => showToast("Number 9799172688 copied!"));
+            } else {
+                const tempInput = document.createElement("input");
+                tempInput.value = phone;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand("copy");
+                document.body.removeChild(tempInput);
+                showToast("Number 9799172688 copied!");
+            }
+        }
+
+        function showToast(text) {
+            const toast = document.getElementById("toast-notification");
+            document.getElementById("toast-message").textContent = text;
+            toast.classList.remove("opacity-0", "translate-y-4");
+            toast.classList.add("opacity-100", "translate-y-0");
+            setTimeout(() => {
+                toast.classList.add("opacity-0", "translate-y-4");
+                toast.classList.remove("opacity-100", "translate-y-0");
+            }, 2600);
+        }
+
+        /**
+         * Live WhatsApp Message Preview & Builder
+         */
+        function buildWhatsAppMessage() {
+            const name = document.getElementById("q-name").value.trim() || "Customer";
+            const location = document.getElementById("q-location").value.trim() || "Neem Ka Thana / Sikar";
+            const category = document.getElementById("q-category").value;
+            const size = document.getElementById("q-size").value.trim();
+            const notes = document.getElementById("q-notes").value.trim();
+
+            let message = `Namaste *Vinod Kumawat* Ji (*Swastik Fabrication*)! 👋\n\n`;
+            message += `*New Fabrication Query:*\n`;
+            message += `• *Name:* ${name}\n`;
+            message += `• *Location:* ${location}\n`;
+            message += `• *Work Type:* ${category}\n`;
+            if (size) message += `• *Approx. Size/Qty:* ${size}\n`;
+            if (notes) message += `• *Details:* ${notes}\n`;
+            message += `\nPlease share rates and site visit availability.`;
+            return message;
+        }
+
+        function updateLivePreview() {
+            const previewEl = document.getElementById("live-wa-preview");
+            if (previewEl) {
+                previewEl.textContent = buildWhatsAppMessage();
+            }
+        }
+
+        function applyQuickPreset(categoryValue, noteText) {
+            const selectEl = document.getElementById("q-category");
+            for (let i = 0; i < selectEl.options.length; i++) {
+                if (selectEl.options[i].value === categoryValue) {
+                    selectEl.selectedIndex = i;
+                    break;
+                }
+            }
+            document.getElementById("q-notes").value = noteText;
+            updateLivePreview();
+            showToast(`Preset loaded: ${categoryValue}`);
+        }
+
+        document.getElementById("vinod-whatsapp-form").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const msg = buildWhatsAppMessage();
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+        });
+
+        /**
+         * Live Workshop Open/Closed Indicator (9:00 AM - 6:00 PM IST, Mon-Sat)
+         */
+        function updateWorkshopStatus() {
+            try {
+                const now = new Date();
+                const istString = now.toLocaleString("en-US", { timeZone: "Asia/Kolkata" });
+                const istDate = new Date(istString);
+                const day = istDate.getDay(); // 0 = Sunday
+                const hour = istDate.getHours();
+
+                const dot = document.getElementById("status-dot");
+                const text = document.getElementById("status-text");
+
+                if (day !== 0 && hour >= 9 && hour < 18) {
+                    dot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-pulse";
+                    text.textContent = "Open Now • 9:00 AM – 6:00 PM";
+                } else {
+                    dot.className = "w-2 h-2 rounded-full bg-amber-400";
+                    text.textContent = "Hours: 9:00 AM – 6:00 PM (WhatsApp 24/7)";
+                }
+            } catch (err) {
+                // Fallback static text already set
+            }
+        }
+
+        // Scroll Reveal Observer
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("active");
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll(".reveal-up").forEach(el => revealObserver.observe(el));
+
+        // Initialize on load
+        updateLivePreview();
+        updateWorkshopStatus();
+        document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

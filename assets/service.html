@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Services | Swastik Fabrication - Vinod Kumawat (9799172688)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#0B0D10',
+                        charcoal: '#13171D',
+                        charcoalLight: '#1B212A',
+                        amberGold: '#D99B26',
+                        amberBright: '#F0B43B',
+                        copper: '#C26D2D',
+                        whatsapp: '#25D366',
+                        whatsappDark: '#1DA851',
+                    },
+                    animation: {
+                        'float': 'float 4s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-6px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Hide scrollbars for horizontal app-like strips */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Architectural Brushed Steel & Obsidian Glass */
+        .arch-card {
+            background: linear-gradient(145deg, rgba(19, 23, 29, 0.92), rgba(14, 17, 22, 0.96));
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .arch-card:hover {
+            border-color: rgba(217, 155, 38, 0.42);
+            box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.8), 0 0 25px rgba(217, 155, 38, 0.08);
+        }
+
+        /* Subtle Blueprint Grid Pattern */
+        .blueprint-bg {
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 36px 36px;
+        }
+
+        /* Native Mobile App Bottom Navigation Bar */
+        .app-bottom-nav {
+            background: rgba(11, 13, 16, 0.96);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.65);
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(26px);
+            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Safe bottom spacing on mobile app view */
+        body {
+            padding-bottom: 82px;
+        }
+        @media (min-width: 768px) {
+            body {
+                padding-bottom: 0;
+            }
+        }
+    </style>
+</head>
+<body class="bg-obsidian text-slate-100 antialiased selection:bg-amberGold selection:text-obsidian overflow-x-hidden blueprint-bg">
+
+    <!-- ==================== DESKTOP & MOBILE TOP APP HEADER ==================== -->
+    <header id="top-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-obsidian/90 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="../index.html" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 md:w-11 md:h-11 rounded-xl bg-gradient-to-br from-amberBright via-amberGold to-copper flex items-center justify-center shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-transform">
+                    <svg class="w-6 h-6 text-obsidian" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3v18M3 12h18"/>
+                        <path d="M12 3h6M12 21H6M3 12V6M21 12v6"/>
+                        <circle cx="12" cy="12" r="2.5" fill="currentColor"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-display font-bold text-lg md:text-xl tracking-tight text-white block leading-none">
+                        SWASTIK <span class="text-amberGold">FABRICATION</span>
+                    </span>
+                    <span class="text-[10px] md:text-xs font-medium tracking-widest uppercase text-slate-400 block mt-0.5">
+                        Aluminium & Steel Engineering
+                    </span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Links (Service Active) -->
+            <nav class="hidden md:flex items-center gap-8">
+                <a href="../index.html" class="text-sm font-semibold text-slate-300 hover:text-amberGold transition-colors">Home</a>
+                <a href="gallery.html" class="text-sm font-semibold text-slate-300 hover:text-amberGold transition-colors">Gallery</a>
+                <a href="services.html" aria-current="page" class="text-sm font-bold text-amberGold relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-amberGold after:rounded-full">Service</a>
+                <a href="contact.html" class="text-sm font-semibold text-slate-300 hover:text-amberGold transition-colors">Contact Us</a>
+            </nav>
+
+            <!-- Action Buttons (Desktop & Mobile Quick App Actions) -->
+            <div class="flex items-center gap-2.5">
+                <a href="tel:+919799172688" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-slate-200 transition-all">
+                    <i class="fa-solid fa-phone text-amberGold"></i>
+                    <span>9799172688</span>
+                </a>
+                <!-- Mobile 1-Tap Call Button -->
+                <a href="tel:+919799172688" aria-label="Call Swastik Fabrication" class="sm:hidden w-9 h-9 rounded-full bg-white/10 border border-white/10 flex items-center justify-center text-amberGold active:scale-95 transition">
+                    <i class="fa-solid fa-phone text-sm"></i>
+                </a>
+                <!-- Direct WhatsApp Header CTA -->
+                <button onclick="openWhatsAppGeneral()" class="inline-flex items-center gap-2 px-3.5 py-2 md:px-5 md:py-2.5 rounded-xl bg-whatsapp hover:bg-whatsappDark text-obsidian font-bold text-xs md:text-sm shadow-lg shadow-emerald-500/20 active:scale-95 transition-all">
+                    <i class="fa-brands fa-whatsapp text-base md:text-lg"></i>
+                    <span class="hidden xs:inline sm:inline">WhatsApp</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== NATIVE MOBILE APP BOTTOM NAVIGATION BAR ==================== -->
+    <nav aria-label="Mobile App Navigation" class="md:hidden fixed bottom-0 left-0 right-0 z-50 app-bottom-nav border-t border-white/10 px-2 py-1.5">
+        <div class="grid grid-cols-4 gap-1 max-w-md mx-auto">
+            <a href="../index.html" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 hover:text-white active:scale-95 transition-all">
+                <div class="w-8 h-6 rounded-full flex items-center justify-center mb-0.5">
+                    <i class="fa-solid fa-house text-sm"></i>
+                </div>
+                <span class="text-[11px] font-medium tracking-tight">Home</span>
+            </a>
+            <a href="gallery.html" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 hover:text-white active:scale-95 transition-all">
+                <div class="w-8 h-6 rounded-full flex items-center justify-center mb-0.5">
+                    <i class="fa-solid fa-images text-sm"></i>
+                </div>
+                <span class="text-[11px] font-medium tracking-tight">Gallery</span>
+            </a>
+            <a href="services.html" aria-current="page" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-amberGold active:scale-95 transition-all">
+                <div class="w-9 h-6 rounded-full flex items-center justify-center bg-amberGold/20 border border-amberGold/40 mb-0.5 shadow-sm shadow-amber-500/20">
+                    <i class="fa-solid fa-compass-drafting text-sm"></i>
+                </div>
+                <span class="text-[11px] font-bold tracking-tight">Service</span>
+            </a>
+            <a href="contact.html" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 hover:text-white active:scale-95 transition-all">
+                <div class="w-8 h-6 rounded-full flex items-center justify-center mb-0.5">
+                    <i class="fa-solid fa-headset text-sm"></i>
+                </div>
+                <span class="text-[11px] font-medium tracking-tight">Contact Us</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- ==================== ANIMATED SERVICES HERO BANNER ==================== -->
+    <section id="services-hero" class="relative pt-24 pb-12 md:pt-32 md:pb-16 overflow-hidden border-b border-white/10">
+        <!-- Ambient Industrial Glows -->
+        <div class="absolute -top-24 -right-24 w-80 h-80 bg-amberGold/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-copper/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-8 space-y-4 md:space-y-5">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amberGold/15 border border-amberGold/35 text-amberBright text-xs font-bold uppercase tracking-wider">
+                        <i class="fa-solid fa-screwdriver-wrench"></i>
+                        <span>7 Specialized Fabrication Divisions • Prop. Vinod Kumawat</span>
+                    </div>
+
+                    <h1 class="font-display font-bold text-3xl sm:text-5xl lg:text-6xl text-white leading-[1.1] tracking-tight">
+                        Precision <span class="text-transparent bg-clip-text bg-gradient-to-r from-amberBright via-amberGold to-copper">Fabrication Services</span> Built to Last
+                    </h1>
+
+                    <p class="text-slate-300 text-sm sm:text-base md:text-lg leading-relaxed max-w-2xl">
+                        Explore our complete range of custom architectural aluminium, Domal, stainless steel, toughened glass, ACP cabinetry, and interior ceiling/wall panel services across <strong class="text-white">332713, Neem Ka Thana, Sikar, Rajasthan</strong>.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <button onclick="openWhatsAppGeneral()" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-whatsapp hover:bg-whatsappDark text-obsidian font-extrabold text-sm shadow-xl shadow-emerald-500/20 active:scale-95 transition-all">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>Book Free Site Visit (9799172688)</span>
+                        </button>
+                        <a href="gallery.html" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-bold text-sm active:scale-95 transition-all">
+                            <i class="fa-solid fa-images text-amberGold"></i>
+                            <span>View Design Gallery</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Workshop Quick Spec Card -->
+                <div class="lg:col-span-4">
+                    <div class="arch-card rounded-3xl p-5 sm:p-6 space-y-4">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-amberGold">Workshop Standards</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[11px] font-bold">9:00 AM – 6:00 PM</span>
+                        </div>
+                        <ul class="space-y-3 text-xs sm:text-sm text-slate-300">
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-amberGold"></i>
+                                <span>9+ Years Experience in Neem Ka Thana & Sikar</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-amberGold"></i>
+                                <span>Branded Jindal, Domal, SS 304 & Toughened Glass</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-amberGold"></i>
+                                <span>Accurate Measurement & Clean On-Site Fitting</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== QUICK CATEGORY FILTER & JUMP BAR (ALL 7 CATEGORIES) ==================== -->
+    <section id="category-jump-bar" class="sticky top-16 md:top-20 z-30 bg-obsidian/95 backdrop-blur-md border-b border-white/10 py-3">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+                <button type="button" data-filter="all" onclick="filterServices('all')"
+                        class="svc-filter-btn shrink-0 px-3.5 py-2 rounded-xl bg-amberGold text-obsidian font-extrabold text-xs transition-all shadow-md shadow-amber-500/20">
+                    All 7 Categories
+                </button>
+                <button type="button" data-filter="cat-1" onclick="filterServices('cat-1')"
+                        class="svc-filter-btn shrink-0 px-3.5 py-2 rounded-xl bg-charcoal hover:bg-charcoalLight text-slate-300 border border-white/10 font-semibold text-xs transition-all">
+                    1. Aluminium Door & Sliding
+                </button>
+                <button type="button" data-filter="cat-2" onclick="filterServices('cat-2')"
+                        class="svc-filter-btn shrink-0 px-3.5 py-2 rounded-xl bg-charcoal hover:bg-charcoalLight text-slate-300 border border-white/10 font-semibold text-xs transition-all">
+                    2. Domal
+                </button>
+                <button type="button" data-filter="cat-3" onclick="filterServices('cat-3')"
+                        class="svc-filter-btn shrink-0 px-3.5 py-2 rounded-xl bg-charcoal hover:bg-charcoalLight text-slate-300 border border-white/10 font-semibold text-xs transition-all">
+                    3. Steel
+                </button>
+                <button type="button" data-filter="cat-4" onclick="filterServices('cat-4')"
+                        class="svc-filter-btn shrink-0 px-3.5 py-2 rounded-xl bg-charcoal hover:bg-charcoalLight text-slate-300 border border-white/10 font-semibold text-xs transition-all">
+                    4. Glass
+                </button>
+                <button type="button" data-filter="cat-5" onclick="filterServices('cat-5')"
+                        class="svc-filter-btn shrink-0 px-3.5 py-2 rounded-xl bg-charcoal hover:bg-charcoalLight text-slate-300 border border-white/10 font-semibold text-xs transition-all">
+                    5. ACP Almira
+                </button>
+                <button type="button" data-filter="cat-6" onclick="filterServices('cat-6')"
+                        class="svc-filter-btn shrink-0 px-3.5 py-2 rounded-xl bg-charcoal hover:bg-charcoalLight text-slate-300 border border-white/10 font-semibold text-xs transition-all">
+                    6. ACP Kitchen Cabinet
+                </button>
+                <button type="button" data-filter="cat-7" onclick="filterServices('cat-7')"
+                        class="svc-filter-btn shrink-0 px-3.5 py-2 rounded-xl bg-charcoal hover:bg-charcoalLight text-slate-300 border border-white/10 font-semibold text-xs transition-all">
+                    7. False Ceiling & Wall Panel
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7 DETAILED FABRICATION SERVICE CATEGORIES ==================== -->
+    <main id="services-list" class="py-12 md:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 md:space-y-10">
+
+        <!-- CATEGORY 1: ALUMINIUM DOOR & SLIDING -->
+        <article id="cat-1" data-category="cat-1" class="service-block reveal-up arch-card rounded-3xl overflow-hidden transition-all duration-300">
+            <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+                <div class="lg:col-span-5 relative min-h-[240px] sm:min-h-[300px] overflow-hidden bg-charcoalLight">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1100&q=80"
+                         onerror="this.src='https://placehold.co/900x650/13171D/D99B26?text=1.+Aluminium+Door+%26+Sliding'"
+                         alt="1. Aluminium Door & Sliding Services"
+                         loading="lazy"
+                         class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-charcoal/40"></div>
+                    <span class="absolute top-4 left-4 px-3 py-1 rounded-xl bg-obsidian/85 backdrop-blur-md border border-amberGold/40 text-amberBright font-display font-bold text-xs">
+                        CATEGORY 01
+                    </span>
+                </div>
+                <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-5">
+                    <div class="space-y-3">
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-semibold text-amberGold">1.1 Door</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-semibold text-amberGold">1.2 Windows</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-semibold text-amberGold">1.3 Partition</span>
+                        </div>
+                        <h2 class="font-display font-bold text-2xl sm:text-3xl text-white">
+                            1. Aluminium Door & Sliding
+                        </h2>
+                        <p class="text-slate-300 text-xs sm:text-sm md:text-base leading-relaxed">
+                            Custom-engineered aluminium doors, multi-track sliding windows, and sleek office or commercial partitions fabricated with heavy-duty sections and precision hardware.
+                        </p>
+                        <ul class="space-y-2 pt-1 text-xs sm:text-sm text-slate-200">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-amberGold mt-1"></i>
+                                <span><strong class="text-white">1.1 Door:</strong> Heavy casement, balcony & waterproof bathroom/louver doors with smooth locks and closers.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-amberGold mt-1"></i>
+                                <span><strong class="text-white">1.2 Windows:</strong> 2-track & 3-track sliding windows with silent rollers, dust-proof mohair, and optional mosquito mesh.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-amberGold mt-1"></i>
+                                <span><strong class="text-white">1.3 Partition:</strong> Clean aluminium & glass cabin/showroom partitions that maximize natural light and space.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-white/10">
+                        <span class="text-xs text-slate-400"><i class="fa-solid fa-shield-halved text-amberGold mr-1.5"></i>Rust-proof • Low maintenance • Custom sizes</span>
+                        <button onclick="queryServiceWhatsApp('1. Aluminium Door & Sliding', 'Subcategories: 1.1 Door, 1.2 Windows, 1.3 Partition', 'Custom aluminium door, sliding window, or office partition fabrication')"
+                                class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-whatsapp hover:bg-whatsappDark text-obsidian font-extrabold text-xs sm:text-sm shadow-lg shadow-emerald-500/20 active:scale-95 transition-all">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>Query on WhatsApp</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- CATEGORY 2: DOMAL -->
+        <article id="cat-2" data-category="cat-2" class="service-block reveal-up arch-card rounded-3xl overflow-hidden transition-all duration-300">
+            <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+                <div class="lg:col-span-5 relative min-h-[240px] sm:min-h-[300px] overflow-hidden bg-charcoalLight">
+                    <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1100&q=80"
+                         onerror="this.src='https://placehold.co/900x650/13171D/D99B26?text=2.+Domal+Grey+%26+Wooden'"
+                         alt="2. Domal Grey and Domal Wooden Fabrication"
+                         loading="lazy"
+                         class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent"></div>
+                    <span class="absolute top-4 left-4 px-3 py-1 rounded-xl bg-obsidian/85 backdrop-blur-md border border-amberGold/40 text-amberBright font-display font-bold text-xs">
+                        CATEGORY 02
+                    </span>
+                </div>
+                <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-5">
+                    <div class="space-y-3">
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-semibold text-amberGold">2.1 Domal Grey</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-semibold text-amberGold">2.2 Domal Wooden</span>
+                        </div>
+                        <h2 class="font-display font-bold text-2xl sm:text-3xl text-white">
+                            2. Domal
+                        </h2>
+                        <p class="text-slate-300 text-xs sm:text-sm md:text-base leading-relaxed">
+                            Architectural-grade Domal profile windows and doors designed with rubber gasket sealing for superior noise reduction, weather resistance, and luxury aesthetics.
+                        </p>
+                        <ul class="space-y-2 pt-1 text-xs sm:text-sm text-slate-200">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-amberGold mt-1"></i>
+                                <span><strong class="text-white">2.1 Domal Grey:</strong> Sleek anodized/powder-coated charcoal grey profiles ideal for modern villas, bungalows, and urban homes.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-amberGold mt-1"></i>
+                                <span><strong class="text-white">2.2 Domal Wooden:</strong> Rich teak & walnut wood-grain textured profiles combining warm timber looks with metal durability.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-amberGold mt-1"></i>
+                                <span><strong class="text-white">Sound & Weather Seal:</strong> Gasket-fitted glazing reduces outside traffic noise, rain seepage, and fine dust.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-white/10">
+                        <span class="text-xs text-slate-400"><i class="fa-solid fa-volume-xmark text-amberGold mr-1.5"></i>Noise insulated • Gasket sealed • Premium finish</span>
+                        <button onclick="queryServiceWhatsApp('2. Domal', 'Subcategories: 2.1 Domal Grey, 2.2 Domal Wooden', 'Domal Grey or Domal Wooden windows & doors quotation')"
+                                class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-whatsapp hover:bg-whatsappDark text-obsidian font-extrabold text-xs sm:text-sm shadow-lg shadow-emerald-500/20 active:scale-95 transition-all">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>Query on WhatsApp</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- CATEGORY 3: STEEL -->
+        <article id="cat-3" data-category="cat-3" class="service-block reveal-up arch-card rounded-3xl overflow-hidden transition-all duration-300">
+            <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+                <div class="lg:col-span-5 relative min-h-[240px] sm:min-h-[300px] overflow-hidden bg-charcoalLight">
+                    <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1100&q=80"
+                         onerror="this.src='https://placehold.co/900x650/13171D/D99B26?text=3.+Steel+Railing+%26+Gate'"
+                         alt="3. Steel Railing, Steel Gate & Glass Railing"
+                         loading="lazy"
+                         class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent"></div>
+                    <span class="absolute top-4 left-4 px-3 py-1 rounded-xl bg-obsidian/85 backdrop-blur-md border border-amberGold/40 text-amberBright font-display font-bold text-xs">
+                        CATEGORY 03
+                    </span>
+                </div>
+                <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-5">
+                    <div class="space-y-3">
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-semibold text-amberGold">3.1 Steel Railing</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-semibold text-amberGold">3.2 Steel Gate</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-semibold text-amberGold">3.3 Glass Railing</span>
+                        </div>
+                        <h2 class="font-display font-bold text-2xl sm:text-3xl text-white">
+                            3. Steel
+                        </h2>
+                        <p class="text-slate-300 text-xs sm:text-sm md:text-base leading-relaxed">
+                            High-strength stainless steel and fabricated steel structures offering long-term corrosion resistance, heavy security, and clean architectural welding finishes.
+                        </p>
+                        <ul class="space-y-2 pt-1 text-xs sm:text-sm text-slate-200">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-amberGold mt-1"></i>
+                                <span><strong class="text-white">3.1 Steel Railing:</strong> Staircase, balcony, and terrace railings in mirror or brushed matte stainless steel finishes.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-amberGold mt-1"></i>
+                                <span><strong class="text-white">3.2 Steel Gate:</strong> Durable main entrance gates, designer steel panels, and heavy-duty security gates built for daily use.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-amberGold mt-1"></i>
+                                <span><strong class="text-white">3.3 Glass Railing:</strong> Steel posts and handrails paired with toughened safety glass for an upscale contemporary look.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-white/10">
+                        <span class="text-xs text-slate-400"><i class="fa-solid fa-award text-amberGold mr-1.5"></i>9+ yrs welding expertise • Heavy gauge • Long life</span>
+                        <button onclick="queryServiceWhatsApp('3. Steel', 'Subcategories: 3.1 Steel Railing, 3.2 Steel Gate, 3.3 Glass Railing', 'Steel railing, main gate, or glass railing fabrication inquiry')"
+                                class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-whatsapp hover:bg-whatsappDark text-obsidian font-extrabold text-xs sm:text-sm shadow-lg shadow-emerald-500/20 active:scale-95 transition-all">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>Query on WhatsApp</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- CATEGORY 4: GLASS -->
+        <article id="cat-4" data-category="cat-4" class="service-block reveal-up arch-card rounded-3xl overflow-hidden transition-all duration-300">
+            <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+                <div class="lg:col-span-5 relative min-h-[240px] sm:min-h-[300px] overflow-hidden bg-charcoalLight">
+                    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1100&q=80"
+                         onerror="this.src='https://placehold.co/900x650/13171D/D99B26?text=4.+Glass+Railing+%26+Tuffan+Work'"
+                         alt="4. Glass Railing, Tuffan Partition & Tuffan Gate"
+                         loading="lazy"
+                         class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent"></div>
+                    <span class="absolute top-4 left-4 px-3 py-1 rounded-xl bg-obsidian/85 backdrop-blur-md border border-amberGold/40 text-amberBright font-display font-bold text-xs">
+                        CATEGORY 04
+                    </span>
+                </div>
+                <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-5">
+                    <div class="space-y-3">
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-semibold text-amberGold">4.1 Glass Railing</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-semibold text-amberGold">4.2 Tuffan Partition</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-semibold text-amberGold">4.3 Tuffan Gate</span>
+                        </div>
+                        <h2 class="font-display font-bold text-2xl sm:text-3xl text-white">
+                            4. Glass
+                        </h2>
+                        <p class="text-slate-300 text-xs sm:text-sm md:text-base leading-relaxed">
+                            Safety-tempered toughened (Tuffan) glass installations engineered for impact strength, clarity, and modern architectural appeal in homes, offices, and showrooms.
+                        </p>
+                        <ul class="space-y-2 pt-1 text-xs sm:text-sm text-slate-200">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-amberGold mt-1"></i>
+                                <span><strong class="text-white">4.1 Glass Railing:</strong> Frameless spigot, base channel, or clamp-mounted toughened glass railings for balconies and stairs.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-amberGold mt-1"></i>
+                                <span><strong class="text-white">4.2 Tuffan Partition:</strong> Toughened glass office dividers, conference partitions, and clean interior enclosures.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-amberGold mt-1"></i>
+                                <span><strong class="text-white">4.3 Tuffan Gate:</strong> Heavy toughened glass doors & entrance gates fitted with floor springs, patch fittings, and handles.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-white/10">
+                        <span class="text-xs text-slate-400"><i class="fa-solid fa-gem text-amberGold mr-1.5"></i>Tempered safety glass • Precision fittings</span>
+                        <button onclick="queryServiceWhatsApp('4. Glass', 'Subcategories: 4.1 Glass Railing, 4.2 Tuffan Partition, 4.3 Tuffan Gate', 'Toughened glass railing, Tuffan partition, or Tuffan glass gate inquiry')"
+                                class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-whatsapp hover:bg-whatsappDark text-obsidian font-extrabold text-xs sm:text-sm shadow-lg shadow-emerald-500/20 active:scale-95 transition-all">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>Query on WhatsApp</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- CATEGORY 5: ACP ALMIRA -->
+        <article id="cat-5" data-category="cat-5" class="service-block reveal-up arch-card rounded-3xl overflow-hidden transition-all duration-300">
+            <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+                <div class="lg:col-span-5 relative min-h-[240px] sm:min-h-[300px] overflow-hidden bg-charcoalLight">
+                    <img src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=1100&q=80"
+                         onerror="this.src='https://placehold.co/900x650/13171D/D99B26?text=5.+ACP+Almira'"
+                         alt="5. ACP Almira Wardrobe Fabrication"
+                         loading="lazy"
+                         class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent"></div>
+                    <span class="absolute top-4 left-4 px-3 py-1 rounded-xl bg-obsidian/85 backdrop-blur-md border border-amberGold/40 text-amberBright font-display font-bold text-xs">
+                        CATEGORY 05
+                    </span>
+                </div>
+                <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-5">
+                    <div class="space-y-3">
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-semibold text-amberGold">Termite-Proof</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-semibold text-amberGold">Waterproof</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-semibold text-amberGold">Custom Shelving</span>
+                        </div>
+                        <h2 class="font-display font-bold text-2xl sm:text-3xl text-white">
+                            5. ACP Almira
+                        </h2>
+                        <p class="text-slate-300 text-xs sm:text-sm md:text-base leading-relaxed">
+                            Modern wardrobes and storage almirahs built using aluminium framing and Aluminium Composite Panels (ACP)—offering a smarter, longer-lasting alternative to traditional wooden cupboards.
+                        </p>
+                        <ul class="space-y-2 pt-1 text-xs sm:text-sm text-slate-200">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-amberGold mt-1"></i>
+                                <span><strong class="text-white">100% Termite & Moisture Resistant:</strong> Protects clothes, documents, and valuables from termites, damp walls, and warping.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-amberGold mt-1"></i>
+                                <span><strong class="text-white">Wooden, Matte & Glossy Finishes:</strong> Available in natural wood grain, solid colors, and sleek modern panel combinations.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-amberGold mt-1"></i>
+                                <span><strong class="text-white">Tailored Storage Layout:</strong> Custom hanging rods, drawers, loft/overhead storage, and hinged or sliding shutters.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-white/10">
+                        <span class="text-xs text-slate-400"><i class="fa-solid fa-shield-virus text-amberGold mr-1.5"></i>Termite-proof • Easy to clean • Custom built</span>
+                        <button onclick="queryServiceWhatsApp('5. ACP Almira', 'Waterproof & Termite-Proof ACP Wardrobe / Almirah', 'ACP Almira / wardrobe design and price inquiry')"
+                                class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-whatsapp hover:bg-whatsappDark text-obsidian font-extrabold text-xs sm:text-sm shadow-lg shadow-emerald-500/20 active:scale-95 transition-all">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>Query on WhatsApp</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- CATEGORY 6: ACP KITCHEN CABINET -->
+        <article id="cat-6" data-category="cat-6" class="service-block reveal-up arch-card rounded-3xl overflow-hidden transition-all duration-300">
+            <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+                <div class="lg:col-span-5 relative min-h-[240px] sm:min-h-[300px] overflow-hidden bg-charcoalLight">
+                    <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1100&q=80"
+                         onerror="this.src='https://placehold.co/900x650/13171D/D99B26?text=6.+ACP+Kitchen+Cabinet'"
+                         alt="6. ACP Kitchen Cabinet Fabrication"
+                         loading="lazy"
+                         class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent"></div>
+                    <span class="absolute top-4 left-4 px-3 py-1 rounded-xl bg-obsidian/85 backdrop-blur-md border border-amberGold/40 text-amberBright font-display font-bold text-xs">
+                        CATEGORY 06
+                    </span>
+                </div>
+                <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-5">
+                    <div class="space-y-3">
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-semibold text-amberGold">Spill & Moisture Proof</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-semibold text-amberGold">Hygienic Surface</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-semibold text-amberGold">Modular Storage</span>
+                        </div>
+                        <h2 class="font-display font-bold text-2xl sm:text-3xl text-white">
+                            6. ACP Kitchen Cabinet
+                        </h2>
+                        <p class="text-slate-300 text-xs sm:text-sm md:text-base leading-relaxed">
+                            Hygienic, water-resistant, and easy-to-sanitize modular kitchen cabinets crafted with ACP and aluminium sections to handle everyday cooking splashes and humidity effortlessly.
+                        </p>
+                        <ul class="space-y-2 pt-1 text-xs sm:text-sm text-slate-200">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-amberGold mt-1"></i>
+                                <span><strong class="text-white">Built for Wet Kitchen Zones:</strong> Resists water splashes near sink areas and daily cooking steam without swelling.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-amberGold mt-1"></i>
+                                <span><strong class="text-white">Oil & Stain Wipe-Clean Finish:</strong> Smooth surfaces wipe clean easily, helping keep kitchen cabinets neat and odor-free.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-amberGold mt-1"></i>
+                                <span><strong class="text-white">Organized Overhead & Base Units:</strong> Designed for pull-out trays, spice/utensil racks, and seamless appliance integration.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-white/10">
+                        <span class="text-xs text-slate-400"><i class="fa-solid fa-kitchen-set text-amberGold mr-1.5"></i>Water-resistant • Hygienic • Space-smart</span>
+                        <button onclick="queryServiceWhatsApp('6. ACP Kitchen Cabinet', 'Modular ACP & Aluminium Kitchen Cabinets', 'ACP kitchen cabinet design and estimate inquiry')"
+                                class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-whatsapp hover:bg-whatsappDark text-obsidian font-extrabold text-xs sm:text-sm shadow-lg shadow-emerald-500/20 active:scale-95 transition-all">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>Query on WhatsApp</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- CATEGORY 7: FALSE CEILING & WALL PANEL -->
+        <article id="cat-7" data-category="cat-7" class="service-block reveal-up arch-card rounded-3xl overflow-hidden transition-all duration-300">
+            <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+                <div class="lg:col-span-5 relative min-h-[240px] sm:min-h-[300px] overflow-hidden bg-charcoalLight">
+                    <img src="https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?auto=format&fit=crop&w=1100&q=80"
+                         onerror="this.src='https://placehold.co/900x650/13171D/D99B26?text=7.+False+Ceiling+%26+Wall+Panel'"
+                         alt="7. False Ceiling & Wall Panel Services"
+                         loading="lazy"
+                         class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent"></div>
+                    <span class="absolute top-4 left-4 px-3 py-1 rounded-xl bg-obsidian/85 backdrop-blur-md border border-amberGold/40 text-amberBright font-display font-bold text-xs">
+                        CATEGORY 07
+                    </span>
+                </div>
+                <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-5">
+                    <div class="space-y-3">
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-semibold text-amberGold">False Ceiling</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-semibold text-amberGold">Wall Panels</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-semibold text-amberGold">LED Lighting Ready</span>
+                        </div>
+                        <h2 class="font-display font-bold text-2xl sm:text-3xl text-white">
+                            7. False Ceiling & Wall Panel
+                        </h2>
+                        <p class="text-slate-300 text-xs sm:text-sm md:text-base leading-relaxed">
+                            Elevate living rooms, bedrooms, offices, and commercial spaces with neat false ceiling systems and decorative wall panels designed for lighting integration and visual polish.
+                        </p>
+                        <ul class="space-y-2 pt-1 text-xs sm:text-sm text-slate-200">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-amberGold mt-1"></i>
+                                <span><strong class="text-white">Concealed Wiring & Lighting Integration:</strong> Cleanly conceals electrical wiring, ducts, spotlights, and cove/strip LED lighting.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-amberGold mt-1"></i>
+                                <span><strong class="text-white">Feature & Accent Wall Panels:</strong> Enhances TV walls, reception areas, and bedrooms with textured and fluted architectural panels.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-amberGold mt-1"></i>
+                                <span><strong class="text-white">Thermal & Acoustic Comfort:</strong> Helps regulate room temperature and softens echo for a refined interior atmosphere.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-white/10">
+                        <span class="text-xs text-slate-400"><i class="fa-solid fa-wand-magic-sparkles text-amberGold mr-1.5"></i>Modern interiors • Clean finish • Custom layouts</span>
+                        <button onclick="queryServiceWhatsApp('7. False Ceiling & Wall Panel', 'False Ceiling & Decorative Wall Paneling', 'False ceiling and wall panel design & quote inquiry')"
+                                class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-whatsapp hover:bg-whatsappDark text-obsidian font-extrabold text-xs sm:text-sm shadow-lg shadow-emerald-500/20 active:scale-95 transition-all">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>Query on WhatsApp</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+    </main>
+
+    <!-- ==================== MATCHING FOOTER WITH ALL PAGE LINKS, SOCIAL MEDIA & GOOGLE MAP ==================== -->
+    <footer class="bg-obsidian border-t border-white/10 pt-14 pb-10 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+                <!-- Col 1: Brand & Social Media Links -->
+                <div class="lg:col-span-4 space-y-4">
+                    <a href="../index.html" class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amberBright to-copper flex items-center justify-center">
+                            <svg class="w-6 h-6 text-obsidian" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 3v18M3 12h18"/>
+                                <path d="M12 3h6M12 21H6M3 12V6M21 12v6"/>
+                                <circle cx="12" cy="12" r="2.5" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="font-display font-bold text-lg text-white block leading-none">SWASTIK <span class="text-amberGold">FABRICATION</span></span>
+                            <span class="text-[11px] text-slate-400 block mt-0.5">Prop. Vinod Kumawat • 9+ Years Exp.</span>
+                        </div>
+                    </a>
+                    <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">
+                        Trusted specialists in Aluminium Doors & Sliding Windows, Domal Grey & Wooden Series, Steel & Glass Railings, Tuffan Glass, ACP Almirahs, ACP Kitchen Cabinets, and False Ceiling & Wall Panels in Neem Ka Thana, Sikar.
+                    </p>
+                    <!-- Social Media Icons -->
+                    <div class="flex items-center gap-3 pt-1">
+                        <a href="https://wa.me/919799172688" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-whatsapp hover:text-obsidian text-slate-300 flex items-center justify-center transition-all">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                        </a>
+                        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-pink-600 hover:text-white text-slate-300 flex items-center justify-center transition-all">
+                            <i class="fa-brands fa-instagram text-lg"></i>
+                        </a>
+                        <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-blue-600 hover:text-white text-slate-300 flex items-center justify-center transition-all">
+                            <i class="fa-brands fa-facebook-f text-base"></i>
+                        </a>
+                        <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-red-600 hover:text-white text-slate-300 flex items-center justify-center transition-all">
+                            <i class="fa-brands fa-youtube text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Col 2: Quick Pages Links -->
+                <div class="lg:col-span-2 space-y-3">
+                    <h4 class="font-display font-bold text-sm uppercase tracking-wider text-white">Quick Pages</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="../index.html" class="hover:text-amberGold transition-colors flex items-center gap-2"><i class="fa-solid fa-angle-right text-xs text-amberGold"></i> Home</a></li>
+                        <li><a href="gallery.html" class="hover:text-amberGold transition-colors flex items-center gap-2"><i class="fa-solid fa-angle-right text-xs text-amberGold"></i> Gallery</a></li>
+                        <li><a href="services.html" class="text-amberGold font-semibold flex items-center gap-2"><i class="fa-solid fa-angle-right text-xs text-amberGold"></i> Service</a></li>
+                        <li><a href="contact.html" class="hover:text-amberGold transition-colors flex items-center gap-2"><i class="fa-solid fa-angle-right text-xs text-amberGold"></i> Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: 7 Services Direct Jump -->
+                <div class="lg:col-span-3 space-y-3">
+                    <h4 class="font-display font-bold text-sm uppercase tracking-wider text-white">Our 7 Services</h4>
+                    <ul class="space-y-2 text-xs sm:text-sm text-slate-400">
+                        <li><button type="button" onclick="jumpToCategory('cat-1')" class="hover:text-amberGold transition-colors text-left">1. Aluminium Door & Sliding</button></li>
+                        <li><button type="button" onclick="jumpToCategory('cat-2')" class="hover:text-amberGold transition-colors text-left">2. Domal (Grey & Wooden)</button></li>
+                        <li><button type="button" onclick="jumpToCategory('cat-3')" class="hover:text-amberGold transition-colors text-left">3. Steel (Railing, Gate, Glass)</button></li>
+                        <li><button type="button" onclick="jumpToCategory('cat-4')" class="hover:text-amberGold transition-colors text-left">4. Glass (Railing, Tuffan)</button></li>
+                        <li><button type="button" onclick="jumpToCategory('cat-5')" class="hover:text-amberGold transition-colors text-left">5 & 6. ACP Almira & Kitchen</button></li>
+                        <li><button type="button" onclick="jumpToCategory('cat-7')" class="hover:text-amberGold transition-colors text-left">7. False Ceiling & Wall Panel</button></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Google Map Card & Direct Contact -->
+                <div class="lg:col-span-3 space-y-3">
+                    <h4 class="font-display font-bold text-sm uppercase tracking-wider text-white">Workshop & Google Maps</h4>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Neem+Ka+Thana+Sikar+Rajasthan+332713" target="_blank" rel="noopener noreferrer"
+                       class="block group relative rounded-2xl overflow-hidden border border-white/15 bg-charcoal p-4 hover:border-amberGold/60 transition-all">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold text-amberGold">
+                                <i class="fa-solid fa-map-location-dot"></i> Google Maps
+                            </span>
+                            <span class="text-[11px] px-2 py-0.5 rounded-full bg-amberGold/20 text-amberBright font-semibold">9 AM – 6 PM</span>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            332713, Neem Ka Thana, Sikar, Rajasthan
+                        </p>
+                        <div class="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between text-xs font-bold text-white group-hover:text-amberGold transition-colors">
+                            <span>Get Directions</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </div>
+                    </a>
+                    <div class="text-xs text-slate-400 pt-1 flex items-center gap-2">
+                        <i class="fa-solid fa-phone-volume text-amberGold"></i>
+                        <a href="tel:+919799172688" class="hover:text-white font-semibold">+91 97991 72688 (Vinod Kumawat)</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright Row -->
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+                <p>© <span id="year"></span> Swastik Fabrication. Proprietor: Vinod Kumawat. All Rights Reserved.</p>
+                <p>332713, Neem Ka Thana, Sikar, Rajasthan</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== FLOATING WHATSAPP ACTION BUTTON (DESKTOP & TABLET) ==================== -->
+    <button onclick="openWhatsAppGeneral()" aria-label="Chat on WhatsApp" class="hidden md:flex fixed bottom-6 right-6 z-40 items-center gap-2.5 px-4 py-3.5 rounded-full bg-whatsapp hover:bg-whatsappDark text-obsidian font-extrabold text-sm shadow-2xl shadow-emerald-500/30 animate-float transition-all">
+        <i class="fa-brands fa-whatsapp text-2xl"></i>
+        <span>Chat with Vinod</span>
+    </button>
+
+    <!-- ==================== JAVASCRIPT INTERACTIVITY & SCROLL REVEAL ==================== -->
+    <script>
+        const WHATSAPP_NUMBER = "919799172688";
+
+        /**
+         * Opens WhatsApp with an auto-typed service-specific query
+         */
+        function queryServiceWhatsApp(serviceTitle, subcatInfo, detailsText) {
+            const message =
+                `Namaste *Vinod Kumawat* Ji (*Swastik Fabrication*)! 👋\n\n` +
+                `I would like to inquire about this service:\n` +
+                `• *Service Category:* ${serviceTitle}\n` +
+                `• *Options / Subcategories:* ${subcatInfo}\n` +
+                `• *Requirement:* ${detailsText}\n\n` +
+                `Please share rate details and site visit availability in Neem Ka Thana / Sikar.`;
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+        }
+
+        function openWhatsAppGeneral() {
+            const message =
+                `Namaste *Vinod Kumawat* Ji (*Swastik Fabrication*)! 👋\n` +
+                `I visited your Services page and would like a quotation for fabrication work.`;
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+        }
+
+        /**
+         * Filters visible service category cards and updates active filter pill styling
+         */
+        function filterServices(filterKey) {
+            const blocks = document.querySelectorAll(".service-block");
+            const buttons = document.querySelectorAll(".svc-filter-btn");
+
+            buttons.forEach(btn => {
+                const isActive = btn.dataset.filter === filterKey;
+                if (isActive) {
+                    btn.classList.remove("bg-charcoal", "hover:bg-charcoalLight", "text-slate-300", "border", "border-white/10", "font-semibold");
+                    btn.classList.add("bg-amberGold", "text-obsidian", "font-extrabold", "shadow-md", "shadow-amber-500/20");
+                } else {
+                    btn.classList.remove("bg-amberGold", "text-obsidian", "font-extrabold", "shadow-md", "shadow-amber-500/20");
+                    btn.classList.add("bg-charcoal", "hover:bg-charcoalLight", "text-slate-300", "border", "border-white/10", "font-semibold");
+                }
+            });
+
+            blocks.forEach(block => {
+                const matches = filterKey === "all" || block.dataset.category === filterKey;
+                if (matches) {
+                    block.classList.remove("hidden");
+                    // Re-trigger reveal animation smoothly
+                    requestAnimationFrame(() => block.classList.add("visible"));
+                } else {
+                    block.classList.add("hidden");
+                }
+            });
+
+            if (filterKey !== "all") {
+                const targetEl = document.getElementById(filterKey);
+                if (targetEl) {
+                    const yOffset = -130;
+                    const y = targetEl.getBoundingClientRect().top + window.pageYOffset + yOffset;
+                    window.scrollTo({ top: y, behavior: "smooth" });
+                }
+            }
+        }
+
+        /**
+         * Ensures all categories are visible and scrolls smoothly to a category block from footer
+         */
+        function jumpToCategory(catId) {
+            filterServices("all");
+            const el = document.getElementById(catId);
+            if (el) {
+                const yOffset = -130;
+                const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
+                window.scrollTo({ top: y, behavior: "smooth" });
+            }
+        }
+
+        // Scroll Reveal Observer for smooth entrance animations
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                }
+            });
+        }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
+
+        document.querySelectorAll(".reveal-up").forEach(el => revealObserver.observe(el));
+
+        // Dynamic Copyright Year
+        document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

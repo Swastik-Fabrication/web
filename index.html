@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Swastik Fabrication | Premium Aluminium & Steel Works</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        steel: {
+                            950: '#090D16',
+                            900: '#0F172A',
+                            800: '#1E293B',
+                            700: '#334155',
+                        },
+                        brand: {
+                            amber: '#F59E0B',
+                            amberDark: '#D97706',
+                            whatsapp: '#25D366',
+                            whatsappDark: '#1DA851',
+                        }
+                    },
+                    animation: {
+                        'ken-burns': 'kenBurns 14s ease-in-out infinite alternate',
+                        'float': 'float 4s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        kenBurns: {
+                            '0%': { transform: 'scale(1) translate(0, 0)' },
+                            '100%': { transform: 'scale(1.09) translate(-1%, -1%)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-6px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom scrollbar hiding for horizontal app-like pills */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Metallic Brushed Steel Gradient Overlay */
+        .steel-glass {
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .app-bottom-nav {
+            background: rgba(9, 13, 22, 0.94);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.45);
+        }
+
+        /* Smooth Reveal Animation */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-up.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Gallery Card Transition */
+        .gallery-card {
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+        }
+        .gallery-card.hiding {
+            opacity: 0;
+            transform: scale(0.94);
+        }
+
+        /* Custom Range Slider */
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 22px;
+            width: 22px;
+            border-radius: 50%;
+            background: #F59E0B;
+            cursor: pointer;
+            box-shadow: 0 0 12px rgba(245, 158, 11, 0.6);
+            border: 2px solid #ffffff;
+        }
+
+        /* Safe area padding for mobile bottom bar */
+        body {
+            padding-bottom: 76px;
+        }
+        @media (min-width: 768px) {
+            body {
+                padding-bottom: 0;
+            }
+        }
+    </style>
+</head>
+<body class="bg-steel-950 text-slate-100 antialiased selection:bg-amber-500 selection:text-steel-950 overflow-x-hidden">
+
+    <!-- ==================== DESKTOP & MOBILE TOP APP HEADER ==================== -->
+    <header id="top-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-steel-950/85 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="index.html" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 md:w-11 md:h-11 rounded-xl bg-gradient-to-br from-amber-400 via-amber-500 to-amber-600 flex items-center justify-center shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-transform">
+                    <!-- Custom Architectural Swastik / Geometric Fabrication Emblem SVG -->
+                    <svg class="w-6 h-6 text-steel-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3v18M3 12h18"/>
+                        <path d="M12 3h6M12 21H6M3 12V6M21 12v6"/>
+                        <circle cx="12" cy="12" r="2.5" fill="currentColor"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-display font-extrabold text-lg md:text-xl tracking-tight text-white block leading-none">
+                        SWASTIK <span class="text-amber-400">FABRICATION</span>
+                    </span>
+                    <span class="text-[10px] md:text-xs font-medium tracking-widest uppercase text-slate-400 block mt-0.5">
+                        Aluminium & Steel Engineering
+                    </span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden md:flex items-center gap-8">
+                <a href="index.html" class="nav-link text-sm font-semibold text-amber-400 transition-colors" data-target="home">Home</a>
+                <a href="assets/gallery.html" class="nav-link text-sm font-semibold text-slate-300 hover:text-amber-400 transition-colors" data-target="gallery">Gallery</a>
+                <a href="assets/service.html" class="nav-link text-sm font-semibold text-slate-300 hover:text-amber-400 transition-colors" data-target="service">Service</a>
+                <a href="assets/contact.html" class="nav-link text-sm font-semibold text-slate-300 hover:text-amber-400 transition-colors" data-target="contact">Contact Us</a>
+            </nav>
+
+            <!-- Action Buttons (Desktop & Mobile Quick App Actions) -->
+            <div class="flex items-center gap-2.5">
+                <a href="tel:+919799172688" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-slate-200 transition-all">
+                    <i class="fa-solid fa-phone text-amber-400"></i>
+                    <span>9799172688</span>
+                </a>
+                <!-- Mobile Quick Call Pill -->
+                <a href="tel:+919799172688" aria-label="Call Swastik Fabrication" class="sm:hidden w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-amber-400 active:scale-95 transition">
+                    <i class="fa-solid fa-phone text-sm"></i>
+                </a>
+                <!-- Direct WhatsApp Header Button -->
+                <button onclick="openWhatsAppGeneral()" class="inline-flex items-center gap-2 px-3.5 py-2 md:px-5 md:py-2.5 rounded-xl bg-brand-whatsapp hover:bg-brand-whatsappDark text-steel-950 font-bold text-xs md:text-sm shadow-lg shadow-emerald-500/20 active:scale-95 transition-all">
+                    <i class="fa-brands fa-whatsapp text-base md:text-lg"></i>
+                    <span class="hidden xs:inline sm:inline">WhatsApp</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MOBILE APP BOTTOM NAVIGATION BAR ==================== -->
+    <nav aria-label="Mobile App Navigation" class="md:hidden fixed bottom-0 left-0 right-0 z-50 app-bottom-nav border-t border-white/10 px-2 py-1.5">
+        <div class="grid grid-cols-4 gap-1 max-w-md mx-auto">
+            <a href="index.html" data-target="home" class="mobile-nav-item active flex flex-col items-center justify-center py-1.5 rounded-xl text-amber-400 transition-all">
+                <div class="w-8 h-6 rounded-full flex items-center justify-center bg-amber-500/15 mb-0.5 nav-icon-bg">
+                    <i class="fa-solid fa-house text-sm"></i>
+                </div>
+                <span class="text-[11px] font-semibold tracking-tight">Home</span>
+            </a>
+            <a href="assets/gallery.html" data-target="gallery" class="mobile-nav-item flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 hover:text-white transition-all">
+                <div class="w-8 h-6 rounded-full flex items-center justify-center mb-0.5 nav-icon-bg">
+                    <i class="fa-solid fa-images text-sm"></i>
+                </div>
+                <span class="text-[11px] font-medium tracking-tight">Gallery</span>
+            </a>
+            <a href="assets/service.html" data-target="service" class="mobile-nav-item flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 hover:text-white transition-all">
+                <div class="w-8 h-6 rounded-full flex items-center justify-center mb-0.5 nav-icon-bg">
+                    <i class="fa-solid fa-compass-drafting text-sm"></i>
+                </div>
+                <span class="text-[11px] font-medium tracking-tight">Service</span>
+            </a>
+            <a href="assets/contact.html" data-target="contact" class="mobile-nav-item flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 hover:text-white transition-all">
+                <div class="w-8 h-6 rounded-full flex items-center justify-center mb-0.5 nav-icon-bg">
+                    <i class="fa-solid fa-headset text-sm"></i>
+                </div>
+                <span class="text-[11px] font-medium tracking-tight">Contact Us</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- ==================== HERO CAROUSEL SECTION ==================== -->
+    <section id="home" class="relative pt-16 md:pt-20 overflow-hidden">
+        <div id="hero-carousel" class="relative w-full h-[84vh] min-h-[560px] max-h-[820px] select-none">
+            <!-- Slides Container -->
+            <div id="slides-wrapper" class="relative w-full h-full">
+                <!-- Slide 1: Modern Aluminium Windows & Doors -->
+                <div class="carousel-slide absolute inset-0 transition-opacity duration-700 ease-out opacity-100 z-10" data-index="0">
+                    <div class="absolute inset-0 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80"
+                             onerror="this.src='https://placehold.co/1600x900/1E293B/F59E0B?text=Modern+Aluminium+Sliding+Systems'"
+                             alt="Modern Aluminium Windows and Sliding Doors"
+                             class="w-full h-full object-cover animate-ken-burns opacity-55">
+                        <div class="absolute inset-0 bg-gradient-to-t from-steel-950 via-steel-950/70 to-steel-950/30"></div>
+                        <div class="absolute inset-0 bg-gradient-to-r from-steel-950/95 via-steel-950/60 to-transparent"></div>
+                    </div>
+                    <div class="relative h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-end pb-20 md:justify-center md:pb-0">
+                        <div class="max-w-2xl space-y-4 md:space-y-6">
+                            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-bold uppercase tracking-wider">
+                                <i class="fa-solid fa-sparkles"></i> Domal & Jindal Aluminium Series
+                            </span>
+                            <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-white leading-[1.12]">
+                                Architectural <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-amber-500">Aluminium Windows</span> & Sliding Doors
+                            </h1>
+                            <p class="text-slate-300 text-sm sm:text-base md:text-lg leading-relaxed max-w-xl">
+                                Soundproof, weather-sealed, and powder-coated heavy-duty sliding windows, casement doors, and structural glass partitions engineered for modern homes & offices.
+                            </p>
+                            <!-- Dual Action Buttons -->
+                            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+                                <button onclick="inquireWhatsApp('Modern Aluminium Windows & Sliding Doors', 'Heavy-duty Jindal/Domal section with soundproof toughened glass & powder coating')"
+                                        class="group flex items-center justify-center gap-2.5 px-6 py-3.5 md:py-4 rounded-2xl bg-brand-whatsapp hover:bg-brand-whatsappDark text-steel-950 font-extrabold text-sm md:text-base shadow-xl shadow-emerald-500/25 active:scale-95 transition-all">
+                                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                                    <span>Query Now on WhatsApp</span>
+                                    <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                                </button>
+                                <a href="assets/gallery.html"
+                                   class="flex items-center justify-center gap-2 px-6 py-3.5 md:py-4 rounded-2xl bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/15 text-white font-bold text-sm md:text-base active:scale-95 transition-all">
+                                    <i class="fa-solid fa-grid-2 text-amber-400"></i>
+                                    <span>Visit Gallery</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 2: Stainless Steel 304 Railings & Glass Balconies -->
+                <div class="carousel-slide absolute inset-0 transition-opacity duration-700 ease-out opacity-0 pointer-events-none z-0" data-index="1">
+                    <div class="absolute inset-0 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=80"
+                             onerror="this.src='https://placehold.co/1600x900/1E293B/F59E0B?text=Stainless+Steel+Glass+Railings'"
+                             alt="Stainless Steel 304 Railings and Balconies"
+                             class="w-full h-full object-cover animate-ken-burns opacity-55">
+                        <div class="absolute inset-0 bg-gradient-to-t from-steel-950 via-steel-950/70 to-steel-950/30"></div>
+                        <div class="absolute inset-0 bg-gradient-to-r from-steel-950/95 via-steel-950/60 to-transparent"></div>
+                    </div>
+                    <div class="relative h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-end pb-20 md:justify-center md:pb-0">
+                        <div class="max-w-2xl space-y-4 md:space-y-6">
+                            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-bold uppercase tracking-wider">
+                                <i class="fa-solid fa-shield-halved"></i> 100% Rust-Proof Grade 304 SS
+                            </span>
+                            <h2 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-white leading-[1.12]">
+                                Luxury <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-amber-500">Stainless Steel</span> & Glass Railings
+                            </h2>
+                            <p class="text-slate-300 text-sm sm:text-base md:text-lg leading-relaxed max-w-xl">
+                                Mirror-finish and matte PVD gold/black SS 304 staircase railings, balcony toughened glass balustrades, and modern architectural handrails.
+                            </p>
+                            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+                                <button onclick="inquireWhatsApp('Stainless Steel 304 & Toughened Glass Railings', 'Grade 304 mirror/matte finish for staircase & balcony with 12mm toughened glass')"
+                                        class="group flex items-center justify-center gap-2.5 px-6 py-3.5 md:py-4 rounded-2xl bg-brand-whatsapp hover:bg-brand-whatsappDark text-steel-950 font-extrabold text-sm md:text-base shadow-xl shadow-emerald-500/25 active:scale-95 transition-all">
+                                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                                    <span>Query Now on WhatsApp</span>
+                                    <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                                </button>
+                                <a href="assets/gallery.html"
+                                   class="flex items-center justify-center gap-2 px-6 py-3.5 md:py-4 rounded-2xl bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/15 text-white font-bold text-sm md:text-base active:scale-95 transition-all">
+                                    <i class="fa-solid fa-grid-2 text-amber-400"></i>
+                                    <span>Visit Gallery</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 3: Modular Aluminium Kitchens & ACP Almirahs -->
+                <div class="carousel-slide absolute inset-0 transition-opacity duration-700 ease-out opacity-0 pointer-events-none z-0" data-index="2">
+                    <div class="absolute inset-0 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1600&q=80"
+                             onerror="this.src='https://placehold.co/1600x900/1E293B/F59E0B?text=Modular+Aluminium+Kitchens+%26+Wardrobes'"
+                             alt="Modular Aluminium Kitchen and ACP Wardrobes"
+                             class="w-full h-full object-cover animate-ken-burns opacity-55">
+                        <div class="absolute inset-0 bg-gradient-to-t from-steel-950 via-steel-950/70 to-steel-950/30"></div>
+                        <div class="absolute inset-0 bg-gradient-to-r from-steel-950/95 via-steel-950/60 to-transparent"></div>
+                    </div>
+                    <div class="relative h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-end pb-20 md:justify-center md:pb-0">
+                        <div class="max-w-2xl space-y-4 md:space-y-6">
+                            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold uppercase tracking-wider">
+                                <i class="fa-solid fa-fire-flame-curved"></i> Termite-Proof & Waterproof Interiors
+                            </span>
+                            <h2 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-white leading-[1.12]">
+                                Modular <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-amber-500">ACP Almirahs</span> & Aluminium Kitchens
+                            </h2>
+                            <p class="text-slate-300 text-sm sm:text-base md:text-lg leading-relaxed max-w-xl">
+                                Lifetime durable aluminium profile kitchens, sliding wardrobes, and luxury ACP sheet cabinets with wooden & glossy textures—zero termite risk.
+                            </p>
+                            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+                                <button onclick="inquireWhatsApp('Modular Aluminium Kitchen & ACP Almirah', 'Termite-proof & waterproof aluminium profile modular cabinets with soft-close channels')"
+                                        class="group flex items-center justify-center gap-2.5 px-6 py-3.5 md:py-4 rounded-2xl bg-brand-whatsapp hover:bg-brand-whatsappDark text-steel-950 font-extrabold text-sm md:text-base shadow-xl shadow-emerald-500/25 active:scale-95 transition-all">
+                                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                                    <span>Query Now on WhatsApp</span>
+                                    <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                                </button>
+                                <a href="assets/gallery.html"
+                                   class="flex items-center justify-center gap-2 px-6 py-3.5 md:py-4 rounded-2xl bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/15 text-white font-bold text-sm md:text-base active:scale-95 transition-all">
+                                    <i class="fa-solid fa-grid-2 text-amber-400"></i>
+                                    <span>Visit Gallery</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 4: Heavy-Duty CNC Designer Main Gates & Structural Steel -->
+                <div class="carousel-slide absolute inset-0 transition-opacity duration-700 ease-out opacity-0 pointer-events-none z-0" data-index="3">
+                    <div class="absolute inset-0 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1600&q=80"
+                             onerror="this.src='https://placehold.co/1600x900/1E293B/F59E0B?text=CNC+Designer+Steel+Main+Gates'"
+                             alt="Heavy Duty CNC Designer Main Gates and Grills"
+                             class="w-full h-full object-cover animate-ken-burns opacity-55">
+                        <div class="absolute inset-0 bg-gradient-to-t from-steel-950 via-steel-950/70 to-steel-950/30"></div>
+                        <div class="absolute inset-0 bg-gradient-to-r from-steel-950/95 via-steel-950/60 to-transparent"></div>
+                    </div>
+                    <div class="relative h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-end pb-20 md:justify-center md:pb-0">
+                        <div class="max-w-2xl space-y-4 md:space-y-6">
+                            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-bold uppercase tracking-wider">
+                                <i class="fa-solid fa-industry"></i> Heavy Structural & CNC Laser Cut
+                            </span>
+                            <h2 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-white leading-[1.12]">
+                                Heavy-Duty <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-amber-500">Designer Gates</span> & Elevation Cladding
+                            </h2>
+                            <p class="text-slate-300 text-sm sm:text-base md:text-lg leading-relaxed max-w-xl">
+                                Custom MS & SS CNC laser-cut main entrance gates, safety window grills, industrial sheds, and front ACP elevation work built for maximum security.
+                            </p>
+                            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+                                <button onclick="inquireWhatsApp('CNC Designer Main Gate & Safety Grills', 'Heavy gauge MS/SS laser-cut main gate with anti-rust epoxy primer & PU paint')"
+                                        class="group flex items-center justify-center gap-2.5 px-6 py-3.5 md:py-4 rounded-2xl bg-brand-whatsapp hover:bg-brand-whatsappDark text-steel-950 font-extrabold text-sm md:text-base shadow-xl shadow-emerald-500/25 active:scale-95 transition-all">
+                                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                                    <span>Query Now on WhatsApp</span>
+                                    <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                                </button>
+                                <a href="assets/gallery.html"
+                                   class="flex items-center justify-center gap-2 px-6 py-3.5 md:py-4 rounded-2xl bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/15 text-white font-bold text-sm md:text-base active:scale-95 transition-all">
+                                    <i class="fa-solid fa-grid-2 text-amber-400"></i>
+                                    <span>Visit Gallery</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Carousel Controls (Left/Right Arrows on Desktop, Swipe + Dots on Mobile) -->
+            <button id="prev-slide" aria-label="Previous Slide" class="hidden md:flex absolute left-6 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full steel-glass items-center justify-center text-white hover:bg-amber-500 hover:text-steel-950 transition-all">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button id="next-slide" aria-label="Next Slide" class="hidden md:flex absolute right-6 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full steel-glass items-center justify-center text-white hover:bg-amber-500 hover:text-steel-950 transition-all">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
+            <!-- Carousel Indicators & Slide Counter -->
+            <div class="absolute bottom-6 left-0 right-0 z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+                <div class="flex items-center gap-2.5" id="carousel-dots">
+                    <button class="carousel-dot h-2.5 w-8 rounded-full bg-amber-400 transition-all" data-slide="0" aria-label="Slide 1"></button>
+                    <button class="carousel-dot h-2.5 w-2.5 rounded-full bg-white/30 hover:bg-white/60 transition-all" data-slide="1" aria-label="Slide 2"></button>
+                    <button class="carousel-dot h-2.5 w-2.5 rounded-full bg-white/30 hover:bg-white/60 transition-all" data-slide="2" aria-label="Slide 3"></button>
+                    <button class="carousel-dot h-2.5 w-2.5 rounded-full bg-white/30 hover:bg-white/60 transition-all" data-slide="3" aria-label="Slide 4"></button>
+                </div>
+                <div class="text-xs font-mono text-slate-400 bg-steel-900/80 px-3 py-1 rounded-full border border-white/10">
+                    <span id="slide-counter" class="text-amber-400 font-bold">01</span> / 04
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== TRUST METRICS BAR ==================== -->
+    <section class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-4 md:-mt-8">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5">
+            <div class="steel-glass rounded-2xl p-4 md:p-5 flex items-center gap-3.5 shadow-xl">
+                <div class="w-11 h-11 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0 text-lg">
+                    <i class="fa-solid fa-award"></i>
+                </div>
+                <div>
+                    <div class="font-display font-extrabold text-xl md:text-2xl text-white">12+ Yrs</div>
+                    <div class="text-xs text-slate-400">Fabrication Mastery</div>
+                </div>
+            </div>
+            <div class="steel-glass rounded-2xl p-4 md:p-5 flex items-center gap-3.5 shadow-xl">
+                <div class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0 text-lg">
+                    <i class="fa-solid fa-building-circle-check"></i>
+                </div>
+                <div>
+                    <div class="font-display font-extrabold text-xl md:text-2xl text-white">850+</div>
+                    <div class="text-xs text-slate-400">Projects Delivered</div>
+                </div>
+            </div>
+            <div class="steel-glass rounded-2xl p-4 md:p-5 flex items-center gap-3.5 shadow-xl">
+                <div class="w-11 h-11 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0 text-lg">
+                    <i class="fa-solid fa-shield-virus"></i>
+                </div>
+                <div>
+                    <div class="font-display font-extrabold text-xl md:text-2xl text-white">SS 304</div>
+                    <div class="text-xs text-slate-400">Certified Jindal Material</div>
+                </div>
+            </div>
+            <div class="steel-glass rounded-2xl p-4 md:p-5 flex items-center gap-3.5 shadow-xl">
+                <div class="w-11 h-11 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center shrink-0 text-lg">
+                    <i class="fa-solid fa-ruler-combined"></i>
+                </div>
+                <div>
+                    <div class="font-display font-extrabold text-xl md:text-2xl text-white">Free Visit</div>
+                    <div class="text-xs text-slate-400">3D Site Measurement</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== QUICK GALLERY SECTION BY CATEGORY ==================== -->
+    <section id="gallery" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 reveal-up">
+            <div>
+                <span class="text-amber-400 font-bold text-xs uppercase tracking-widest flex items-center gap-2">
+                    <span class="w-6 h-0.5 bg-amber-400"></span> Our Portfolio
+                </span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white mt-2">
+                    Explore Work by <span class="text-amber-400">Category</span>
+                </h2>
+            </div>
+            <p class="text-slate-400 text-sm max-w-md">
+                Tap any category to filter designs, inspect finishes in full screen, or send an instant WhatsApp inquiry for your home or commercial site.
+            </p>
+        </div>
+
+        <!-- Mobile App Horizontal Swipeable Category Pills -->
+        <div id="category-tabs" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-4 mb-6 sticky top-16 md:top-20 z-30 bg-steel-950/90 backdrop-blur-md py-2">
+            <button data-category="all" class="cat-btn active shrink-0 px-4 py-2.5 rounded-xl bg-amber-500 text-steel-950 font-bold text-xs sm:text-sm shadow-lg shadow-amber-500/20 transition-all">
+                <i class="fa-solid fa-layer-group mr-1.5"></i>All Works
+            </button>
+            <button data-category="aluminium" class="cat-btn shrink-0 px-4 py-2.5 rounded-xl bg-steel-800/80 hover:bg-steel-800 text-slate-300 border border-white/10 font-semibold text-xs sm:text-sm transition-all">
+                <i class="fa-solid fa-window-maximize mr-1.5 text-amber-400"></i>Aluminium Doors & Windows
+            </button>
+            <button data-category="railing" class="cat-btn shrink-0 px-4 py-2.5 rounded-xl bg-steel-800/80 hover:bg-steel-800 text-slate-300 border border-white/10 font-semibold text-xs sm:text-sm transition-all">
+                <i class="fa-solid fa-stairs mr-1.5 text-sky-400"></i>Steel Railings
+            </button>
+            <button data-category="almirah" class="cat-btn shrink-0 px-4 py-2.5 rounded-xl bg-steel-800/80 hover:bg-steel-800 text-slate-300 border border-white/10 font-semibold text-xs sm:text-sm transition-all">
+                <i class="fa-solid fa-kitchen-set mr-1.5 text-emerald-400"></i>ACP Almirahs & Kitchens
+            </button>
+            <button data-category="gates" class="cat-btn shrink-0 px-4 py-2.5 rounded-xl bg-steel-800/80 hover:bg-steel-800 text-slate-300 border border-white/10 font-semibold text-xs sm:text-sm transition-all">
+                <i class="fa-solid fa-archway mr-1.5 text-purple-400"></i>Gates & Grills
+            </button>
+        </div>
+
+        <!-- Gallery Grid -->
+        <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
+            <!-- Gallery cards are dynamically rendered & animated via JS for crisp filtering & lightbox support -->
+        </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE INSTANT ESTIMATE CALCULATOR ==================== -->
+    <section class="py-12 md:py-20 bg-gradient-to-b from-steel-900/60 to-steel-950 border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="steel-glass rounded-3xl p-6 sm:p-8 lg:p-10 shadow-2xl border border-amber-500/20 reveal-up">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Left Controls -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 text-amber-400 text-xs font-bold uppercase tracking-wider">
+                                <i class="fa-solid fa-calculator"></i> Smart Cost Estimator
+                            </span>
+                            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white mt-2">
+                                Instant Rough Quote Calculator
+                            </h2>
+                            <p class="text-slate-400 text-xs sm:text-sm mt-1">
+                                Select your fabrication category, approximate area (sq. ft.), and finish grade to generate an instant estimate and share directly with our engineer on WhatsApp.
+                            </p>
+                        </div>
+
+                        <!-- Step 1: Work Type -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">1. Select Fabrication Work</label>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="calc-type-group">
+                                <button type="button" data-rate="420" data-name="Aluminium Sliding Window" class="calc-type-btn active p-3 rounded-xl bg-amber-500 text-steel-950 font-bold text-xs text-left transition-all">
+                                    <i class="fa-solid fa-window-restore block text-base mb-1"></i>
+                                    Aluminium Window
+                                </button>
+                                <button type="button" data-rate="680" data-name="SS 304 Glass Railing" class="calc-type-btn p-3 rounded-xl bg-steel-800 text-slate-300 border border-white/10 font-semibold text-xs text-left hover:border-amber-400/50 transition-all">
+                                    <i class="fa-solid fa-stairs block text-base mb-1 text-sky-400"></i>
+                                    SS 304 Railing
+                                </button>
+                                <button type="button" data-rate="750" data-name="ACP Modular Almirah" class="calc-type-btn p-3 rounded-xl bg-steel-800 text-slate-300 border border-white/10 font-semibold text-xs text-left hover:border-amber-400/50 transition-all">
+                                    <i class="fa-solid fa-door-closed block text-base mb-1 text-emerald-400"></i>
+                                    ACP Almirah
+                                </button>
+                                <button type="button" data-rate="520" data-name="CNC Designer Main Gate" class="calc-type-btn p-3 rounded-xl bg-steel-800 text-slate-300 border border-white/10 font-semibold text-xs text-left hover:border-amber-400/50 transition-all">
+                                    <i class="fa-solid fa-dungeon block text-base mb-1 text-purple-400"></i>
+                                    CNC Main Gate
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Area Slider -->
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label for="area-slider" class="text-xs font-bold uppercase tracking-wider text-slate-300">2. Approximate Area (Sq. Ft.)</label>
+                                <span class="px-3 py-1 rounded-lg bg-amber-500/20 text-amber-300 font-mono font-bold text-sm">
+                                    <span id="area-value">65</span> sq. ft.
+                                </span>
+                            </div>
+                            <input id="area-slider" type="range" min="15" max="500" value="65" step="5" class="w-full h-2 bg-steel-700 rounded-lg appearance-none cursor-pointer">
+                            <div class="flex justify-between text-[11px] text-slate-500 mt-1 font-mono">
+                                <span>15 sq.ft</span>
+                                <span>250 sq.ft</span>
+                                <span>500 sq.ft</span>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Finish Grade -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">3. Material & Finish Grade</label>
+                            <div class="grid grid-cols-3 gap-2.5" id="calc-grade-group">
+                                <button type="button" data-mult="1.0" data-grade="Standard Powder Coated" class="calc-grade-btn active py-2.5 px-3 rounded-xl bg-white/15 border border-amber-400 text-white font-bold text-xs transition-all">
+                                    Standard
+                                </button>
+                                <button type="button" data-mult="1.25" data-grade="Premium Heavy Gauge" class="calc-grade-btn py-2.5 px-3 rounded-xl bg-steel-800 border border-white/10 text-slate-300 font-semibold text-xs transition-all">
+                                    Heavy Gauge
+                                </button>
+                                <button type="button" data-mult="1.45" data-grade="Luxury PVD / Toughened" class="calc-grade-btn py-2.5 px-3 rounded-xl bg-steel-800 border border-white/10 text-slate-300 font-semibold text-xs transition-all">
+                                    Luxury PVD
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Estimate Summary Card -->
+                    <div class="lg:col-span-5">
+                        <div class="rounded-2xl bg-gradient-to-br from-steel-800 to-steel-900 border border-white/10 p-6 space-y-5 shadow-inner">
+                            <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                                <div>
+                                    <span class="text-xs text-slate-400 block">Estimated Budget Range</span>
+                                    <div class="font-display font-extrabold text-3xl sm:text-4xl text-amber-400 mt-1" id="estimate-price">
+                                        ₹27,300
+                                    </div>
+                                </div>
+                                <div class="w-12 h-12 rounded-2xl bg-amber-500/15 flex items-center justify-center text-amber-400 text-xl">
+                                    <i class="fa-solid fa-indian-rupee-sign"></i>
+                                </div>
+                            </div>
+
+                            <ul class="space-y-2.5 text-xs text-slate-300">
+                                <li class="flex justify-between">
+                                    <span class="text-slate-400">Selected Item:</span>
+                                    <span class="font-semibold text-white" id="summary-item">Aluminium Sliding Window</span>
+                                </li>
+                                <li class="flex justify-between">
+                                    <span class="text-slate-400">Approx. Size:</span>
+                                    <span class="font-semibold text-white" id="summary-area">65 sq. ft.</span>
+                                </li>
+                                <li class="flex justify-between">
+                                    <span class="text-slate-400">Finish Grade:</span>
+                                    <span class="font-semibold text-amber-300" id="summary-grade">Standard Powder Coated</span>
+                                </li>
+                                <li class="flex justify-between">
+                                    <span class="text-slate-400">Site Measurement & Fitting:</span>
+                                    <span class="font-semibold text-emerald-400">Included</span>
+                                </li>
+                            </ul>
+
+                            <button onclick="sendEstimateToWhatsApp()" class="w-full py-3.5 px-5 rounded-xl bg-brand-whatsapp hover:bg-brand-whatsappDark text-steel-950 font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 active:scale-95 transition-all">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                                <span>Send Estimate & Book Free Visit</span>
+                            </button>
+                            <p class="text-[11px] text-slate-400 text-center">
+                                *Final quotation depends on exact site dimensions & glass/gauge selection.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SERVICES & CRAFTSMANSHIP SECTION ==================== -->
+    <section id="service" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12 reveal-up">
+            <span class="text-amber-400 font-bold text-xs uppercase tracking-widest">End-to-End Fabrication Solutions</span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white mt-2">
+                Our Core <span class="text-amber-400">Services</span>
+            </h2>
+            <p class="text-slate-400 text-sm mt-3">
+                From precision laser cutting and TIG welding to architectural glazing and modular interiors, Swastik Fabrication delivers turnkey metalwork.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
+            <!-- Service Card 1 -->
+            <div class="group steel-glass rounded-2xl p-6 hover:border-amber-500/40 transition-all duration-300 reveal-up">
+                <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-window-maximize"></i>
+                </div>
+                <h3 class="font-display font-bold text-lg text-white mb-2">Aluminium Windows & Facades</h3>
+                <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mb-4">
+                    2-track & 3-track sliding windows, casement doors, mosquito mesh shutters, structural glazing, and office glass partitions.
+                </p>
+                <button onclick="inquireWhatsApp('Aluminium Windows & Office Glass Partitions', 'Need quotation for aluminium sliding windows / partitions')" class="text-xs font-bold text-amber-400 hover:text-amber-300 inline-flex items-center gap-1.5">
+                    <span>Get Service Quote</span>
+                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </button>
+            </div>
+
+            <!-- Service Card 2 -->
+            <div class="group steel-glass rounded-2xl p-6 hover:border-sky-500/40 transition-all duration-300 reveal-up">
+                <div class="w-12 h-12 rounded-2xl bg-sky-500/15 text-sky-400 flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-stairs"></i>
+                </div>
+                <h3 class="font-display font-bold text-lg text-white mb-2">SS 304 Railings & Balustrades</h3>
+                <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mb-4">
+                    Seamless argon-welded stainless steel staircase railings, toughened glass balcony railings, and PVD rose-gold/black finishes.
+                </p>
+                <button onclick="inquireWhatsApp('SS 304 Staircase & Balcony Railings', 'Need quotation for stainless steel 304 railing work')" class="text-xs font-bold text-sky-400 hover:text-sky-300 inline-flex items-center gap-1.5">
+                    <span>Get Service Quote</span>
+                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </button>
+            </div>
+
+            <!-- Service Card 3 -->
+            <div class="group steel-glass rounded-2xl p-6 hover:border-emerald-500/40 transition-all duration-300 reveal-up">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-kitchen-set"></i>
+                </div>
+                <h3 class="font-display font-bold text-lg text-white mb-2">ACP Modular Kitchens & Almirahs</h3>
+                <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mb-4">
+                    100% waterproof, fire-retardant, and termite-proof aluminium profile wardrobes, kitchen cabinets, and TV panels.
+                </p>
+                <button onclick="inquireWhatsApp('ACP Modular Almirah & Aluminium Kitchen', 'Need quotation for waterproof aluminium kitchen / wardrobe')" class="text-xs font-bold text-emerald-400 hover:text-emerald-300 inline-flex items-center gap-1.5">
+                    <span>Get Service Quote</span>
+                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </button>
+            </div>
+
+            <!-- Service Card 4 -->
+            <div class="group steel-glass rounded-2xl p-6 hover:border-purple-500/40 transition-all duration-300 reveal-up">
+                <div class="w-12 h-12 rounded-2xl bg-purple-500/15 text-purple-400 flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-archway"></i>
+                </div>
+                <h3 class="font-display font-bold text-lg text-white mb-2">CNC Main Gates & Safety Grills</h3>
+                <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mb-4">
+                    Heavy-duty MS & SS CNC laser-cut entrance gates, motorized sliding gates, window security grills, and staircase pergolas.
+                </p>
+                <button onclick="inquireWhatsApp('CNC Laser-Cut Main Gate & Window Grills', 'Need quotation for heavy-duty main gate / safety grills')" class="text-xs font-bold text-purple-400 hover:text-purple-300 inline-flex items-center gap-1.5">
+                    <span>Get Service Quote</span>
+                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </button>
+            </div>
+
+            <!-- Service Card 5 -->
+            <div class="group steel-glass rounded-2xl p-6 hover:border-rose-500/40 transition-all duration-300 reveal-up">
+                <div class="w-12 h-12 rounded-2xl bg-rose-500/15 text-rose-400 flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-building"></i>
+                </div>
+                <h3 class="font-display font-bold text-lg text-white mb-2">ACP Cladding & HPL Elevation</h3>
+                <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mb-4">
+                    Modern commercial showroom & residential front elevation using Aludecor/Viva ACP sheets, HPL wooden planks, and louvers.
+                </p>
+                <button onclick="inquireWhatsApp('ACP Cladding & Front Elevation Work', 'Need quotation for building front ACP/HPL elevation')" class="text-xs font-bold text-rose-400 hover:text-rose-300 inline-flex items-center gap-1.5">
+                    <span>Get Service Quote</span>
+                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </button>
+            </div>
+
+            <!-- Service Card 6 -->
+            <div class="group steel-glass rounded-2xl p-6 hover:border-amber-500/40 transition-all duration-300 reveal-up">
+                <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-warehouse"></i>
+                </div>
+                <h3 class="font-display font-bold text-lg text-white mb-2">Roofing Sheds & Structural Steel</h3>
+                <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mb-4">
+                    Terrace polycarbonate sheds, tensile parking canopies, industrial warehouse trusses, and heavy MS structural fabrication.
+                </p>
+                <button onclick="inquireWhatsApp('Terrace Shed & Structural Steel Work', 'Need quotation for terrace roofing shed / MS structure')" class="text-xs font-bold text-amber-400 hover:text-amber-300 inline-flex items-center gap-1.5">
+                    <span>Get Service Quote</span>
+                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CONTACT US & WORKSHOP LOCATION SECTION ==================== -->
+    <section id="contact" class="py-16 md:py-24 bg-steel-900/50 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Left Contact Card -->
+                <div class="lg:col-span-5 steel-glass rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-6 reveal-up">
+                    <div>
+                        <span class="text-amber-400 font-bold text-xs uppercase tracking-widest">Get In Touch</span>
+                        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white mt-2">
+                            Visit Our Workshop or Book a Site Visit
+                        </h2>
+                        <p class="text-slate-400 text-xs sm:text-sm mt-2 leading-relaxed">
+                            Have a blueprint or rough measurement? Send us a message on WhatsApp or call directly for free consultation and material samples.
+                        </p>
+
+                        <div class="space-y-4 mt-6">
+                            <!-- Phone / WhatsApp -->
+                            <a href="https://wa.me/919799172688?text=Hello%20Swastik%20Fabrication%2C%20I%20would%20like%20to%20inquire%20about%20fabrication%20work." target="_blank" rel="noopener noreferrer" class="flex items-start gap-4 p-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-slate-400 font-medium">Direct WhatsApp & Call</div>
+                                    <div class="font-display font-bold text-base text-white">+91 97991 72688</div>
+                                    <div class="text-[11px] text-emerald-400 mt-0.5">Tap to chat instantly • Fast Reply</div>
+                                </div>
+                            </a>
+
+                            <!-- Workshop Address + Google Maps Link -->
+                            <a href="https://maps.google.com/?q=Swastik+Fabrication+Neem+Ka+Thana+Rajasthan" target="_blank" rel="noopener noreferrer" class="flex items-start gap-4 p-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all">
+                                <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-location-dot text-lg"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-slate-400 font-medium">Workshop Location</div>
+                                    <div class="font-bold text-sm text-white">Swastik Fabrication Workshop</div>
+                                    <div class="text-xs text-slate-300 mt-0.5">Main Industrial & Hardware Market Road, Neem Ka Thana, Rajasthan</div>
+                                    <div class="text-[11px] text-amber-400 font-semibold mt-1 inline-flex items-center gap-1">
+                                        <span>Open in Google Maps</span>
+                                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                    </div>
+                                </div>
+                            </a>
+
+                            <!-- Working Hours -->
+                            <div class="flex items-start gap-4 p-3.5 rounded-2xl bg-white/5 border border-white/10">
+                                <div class="w-10 h-10 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-clock text-lg"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-slate-400 font-medium">Working Hours</div>
+                                    <div class="font-bold text-sm text-white">Mon – Sat: 9:00 AM – 8:00 PM</div>
+                                    <div class="text-xs text-slate-400 mt-0.5">Sunday: Site Visits by Appointment</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Interactive Quick WhatsApp Inquiry Form -->
+                <div class="lg:col-span-7 steel-glass rounded-3xl p-6 sm:p-8 reveal-up">
+                    <h3 class="font-display font-bold text-xl sm:text-2xl text-white mb-1">Send Direct Product Query</h3>
+                    <p class="text-slate-400 text-xs sm:text-sm mb-6">Fill out your requirement below—it will automatically format and open in WhatsApp (+91 9799172688).</p>
+
+                    <form id="whatsapp-contact-form" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="cust-name" class="block text-xs font-semibold text-slate-300 mb-1.5">Your Name *</label>
+                                <input id="cust-name" type="text" required placeholder="e.g. Rajesh Sharma" class="w-full px-4 py-3 rounded-xl bg-steel-950/80 border border-white/10 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-amber-400 transition">
+                            </div>
+                            <div>
+                                <label for="cust-city" class="block text-xs font-semibold text-slate-300 mb-1.5">City / Site Location *</label>
+                                <input id="cust-city" type="text" required placeholder="e.g. Neem Ka Thana / Jaipur" class="w-full px-4 py-3 rounded-xl bg-steel-950/80 border border-white/10 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-amber-400 transition">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="cust-product" class="block text-xs font-semibold text-slate-300 mb-1.5">Product Category</label>
+                            <select id="cust-product" class="w-full px-4 py-3 rounded-xl bg-steel-950/80 border border-white/10 text-white text-sm focus:outline-none focus:border-amber-400 transition">
+                                <option value="Aluminium Windows & Sliding Doors">Aluminium Windows & Sliding Doors</option>
+                                <option value="Stainless Steel 304 Railings">Stainless Steel 304 Railings & Balcony Glass</option>
+                                <option value="ACP Modular Almirahs & Kitchens">ACP Modular Almirahs & Kitchens</option>
+                                <option value="CNC Designer Main Gates & Grills">CNC Designer Main Gates & Safety Grills</option>
+                                <option value="ACP Cladding & Structural Shed">ACP Cladding & Structural Roofing Shed</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="cust-msg" class="block text-xs font-semibold text-slate-300 mb-1.5">Requirement Details (Optional)</label>
+                            <textarea id="cust-msg" rows="3" placeholder="Mention approximate window/gate count, preferred color, or request a callback..." class="w-full px-4 py-3 rounded-xl bg-steel-950/80 border border-white/10 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-amber-400 transition"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 px-6 rounded-2xl bg-brand-whatsapp hover:bg-brand-whatsappDark text-steel-950 font-extrabold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-xl shadow-emerald-500/20 active:scale-95 transition-all">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>Send Query on WhatsApp Now</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER WITH ALL PAGE LINKS, SOCIAL MEDIA & GOOGLE MAP ==================== -->
+    <footer class="bg-steel-950 border-t border-white/10 pt-14 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+                <!-- Col 1: Brand & Social Media Links -->
+                <div class="lg:col-span-4 space-y-4">
+                    <a href="index.html" class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center">
+                            <svg class="w-6 h-6 text-steel-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 3v18M3 12h18"/>
+                                <path d="M12 3h6M12 21H6M3 12V6M21 12v6"/>
+                                <circle cx="12" cy="12" r="2.5" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="font-display font-extrabold text-lg text-white block leading-none">SWASTIK <span class="text-amber-400">FABRICATION</span></span>
+                            <span class="text-[11px] text-slate-400 block mt-0.5">Precision Aluminium & Steel Works</span>
+                        </div>
+                    </a>
+                    <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">
+                        Trusted specialists in modern aluminium architectural windows, SS 304 glass railings, ACP modular almirahs, CNC laser-cut gates, and heavy structural fabrication.
+                    </p>
+                    <!-- Social Media Icons -->
+                    <div class="flex items-center gap-3 pt-1">
+                        <a href="https://wa.me/919799172688" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-brand-whatsapp hover:text-steel-950 text-slate-300 flex items-center justify-center transition-all">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                        </a>
+                        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-pink-600 hover:text-white text-slate-300 flex items-center justify-center transition-all">
+                            <i class="fa-brands fa-instagram text-lg"></i>
+                        </a>
+                        <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-blue-600 hover:text-white text-slate-300 flex items-center justify-center transition-all">
+                            <i class="fa-brands fa-facebook-f text-base"></i>
+                        </a>
+                        <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-red-600 hover:text-white text-slate-300 flex items-center justify-center transition-all">
+                            <i class="fa-brands fa-youtube text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Col 2: Quick Pages Links -->
+                <div class="lg:col-span-2 space-y-3">
+                    <h4 class="font-display font-bold text-sm uppercase tracking-wider text-white">Quick Pages</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="index.html" class="hover:text-amber-400 transition-colors flex items-center gap-2"><i class="fa-solid fa-angle-right text-xs text-amber-400"></i> Home</a></li>
+                        <li><a href="assets/gallery.html" class="hover:text-amber-400 transition-colors flex items-center gap-2"><i class="fa-solid fa-angle-right text-xs text-amber-400"></i> Gallery</a></li>
+                        <li><a href="assets/service.html" class="hover:text-amber-400 transition-colors flex items-center gap-2"><i class="fa-solid fa-angle-right text-xs text-amber-400"></i> Service</a></li>
+                        <li><a href="assets/contact.html" class="hover:text-amber-400 transition-colors flex items-center gap-2"><i class="fa-solid fa-angle-right text-xs text-amber-400"></i> Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Popular Products -->
+                <div class="lg:col-span-3 space-y-3">
+                    <h4 class="font-display font-bold text-sm uppercase tracking-wider text-white">Fabrication Range</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="assets/gallery.html" onclick="filterGallery('aluminium')" class="hover:text-amber-400 transition-colors">Jindal Aluminium Windows</a></li>
+                        <li><a href="assets/gallery.html" onclick="filterGallery('railing')" class="hover:text-amber-400 transition-colors">SS 304 Glass Railings</a></li>
+                        <li><a href="assets/gallery.html" onclick="filterGallery('almirah')" class="hover:text-amber-400 transition-colors">ACP Modular Almirahs</a></li>
+                        <li><a href="assets/gallery.html" onclick="filterGallery('gates')" class="hover:text-amber-400 transition-colors">CNC Designer Main Gates</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Google Map Card & Direct Contact -->
+                <div class="lg:col-span-3 space-y-3">
+                    <h4 class="font-display font-bold text-sm uppercase tracking-wider text-white">Find Us on Google Maps</h4>
+                    <a href="https://maps.google.com/?q=Swastik+Fabrication+Neem+Ka+Thana+Rajasthan" target="_blank" rel="noopener noreferrer"
+                       class="block group relative rounded-2xl overflow-hidden border border-white/15 bg-steel-900 p-4 hover:border-amber-400/60 transition-all">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-400">
+                                <i class="fa-solid fa-map-location-dot"></i> Google Maps
+                            </span>
+                            <span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-semibold">Open Now</span>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Swastik Fabrication, Hardware & Industrial Area, Neem Ka Thana, Rajasthan
+                        </p>
+                        <div class="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between text-xs font-bold text-white group-hover:text-amber-400 transition-colors">
+                            <span>Get Directions</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </div>
+                    </a>
+                    <div class="text-xs text-slate-400 pt-1 flex items-center gap-2">
+                        <i class="fa-solid fa-phone-volume text-amber-400"></i>
+                        <a href="tel:+919799172688" class="hover:text-white font-semibold">+91 97991 72688</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright Row -->
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+                <p>© <span id="year"></span> Swastik Fabrication. All Rights Reserved.</p>
+                <p>Crafted with Precision Aluminium & Stainless Steel Engineering</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== FLOATING WHATSAPP ACTION BUTTON (DESKTOP & TABLET) ==================== -->
+    <button onclick="openWhatsAppGeneral()" aria-label="Chat on WhatsApp" class="hidden md:flex fixed bottom-6 right-6 z-40 items-center gap-2.5 px-4 py-3.5 rounded-full bg-brand-whatsapp hover:bg-brand-whatsappDark text-steel-950 font-extrabold text-sm shadow-2xl shadow-emerald-500/30 animate-float transition-all">
+        <i class="fa-brands fa-whatsapp text-2xl"></i>
+        <span>Chat with Us</span>
+    </button>
+
+    <!-- ==================== LIGHTBOX MODAL FOR GALLERY ZOOM ==================== -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-md p-4">
+        <div class="relative w-full max-w-3xl bg-steel-900 border border-white/15 rounded-3xl overflow-hidden shadow-2xl">
+            <button onclick="closeLightbox()" aria-label="Close Preview" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-black/60 text-white hover:bg-amber-500 hover:text-steel-950 flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div class="aspect-video w-full bg-steel-950 overflow-hidden">
+                <img id="lightbox-img" src="" alt="Product Preview" class="w-full h-full object-cover">
+            </div>
+            <div class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <span id="lightbox-cat" class="text-xs font-bold uppercase tracking-wider text-amber-400"></span>
+                    <h3 id="lightbox-title" class="font-display font-bold text-xl text-white mt-0.5"></h3>
+                    <p id="lightbox-desc" class="text-xs sm:text-sm text-slate-300 mt-1"></p>
+                </div>
+                <button id="lightbox-wa-btn" class="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-brand-whatsapp hover:bg-brand-whatsappDark text-steel-950 font-extrabold text-sm shadow-lg active:scale-95 transition">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>Inquire on WhatsApp</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+    <script>
+        // WhatsApp Business Number (India Country Code 91 + 9799172688)
+        const WHATSAPP_NUMBER = "919799172688";
+
+        /**
+         * Opens WhatsApp chat with pre-typed URL-encoded product inquiry
+         */
+        function inquireWhatsApp(productName, productDetails) {
+            const message = `Hello *Swastik Fabrication*! 👋\n\nI am interested in:\n*Product:* ${productName}\n*Details:* ${productDetails}\n\nPlease share price rates, catalog designs, and site measurement availability.`;
+            const encodedUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(encodedUrl, "_blank", "noopener,noreferrer");
+        }
+
+        function openWhatsAppGeneral() {
+            const message = `Hello *Swastik Fabrication*! 👋\nI visited your website and would like to inquire about Aluminium & Steel fabrication work.`;
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+        }
+
+        // ==================== HERO CAROUSEL LOGIC ====================
+        const slides = document.querySelectorAll(".carousel-slide");
+        const dots = document.querySelectorAll(".carousel-dot");
+        const slideCounter = document.getElementById("slide-counter");
+        let currentSlide = 0;
+        let autoSlideTimer;
+
+        function showSlide(index) {
+            currentSlide = (index + slides.length) % slides.length;
+            slides.forEach((slide, i) => {
+                if (i === currentSlide) {
+                    slide.classList.remove("opacity-0", "pointer-events-none", "z-0");
+                    slide.classList.add("opacity-100", "z-10");
+                } else {
+                    slide.classList.remove("opacity-100", "z-10");
+                    slide.classList.add("opacity-0", "pointer-events-none", "z-0");
+                }
+            });
+
+            dots.forEach((dot, i) => {
+                if (i === currentSlide) {
+                    dot.classList.remove("w-2.5", "bg-white/30");
+                    dot.classList.add("w-8", "bg-amber-400");
+                } else {
+                    dot.classList.remove("w-8", "bg-amber-400");
+                    dot.classList.add("w-2.5", "bg-white/30");
+                }
+            });
+
+            if (slideCounter) {
+                slideCounter.textContent = `0${currentSlide + 1}`;
+            }
+        }
+
+        function resetAutoSlide() {
+            clearInterval(autoSlideTimer);
+            autoSlideTimer = setInterval(() => showSlide(currentSlide + 1), 6000);
+        }
+
+        document.getElementById("prev-slide")?.addEventListener("click", () => {
+            showSlide(currentSlide - 1);
+            resetAutoSlide();
+        });
+
+        document.getElementById("next-slide")?.addEventListener("click", () => {
+            showSlide(currentSlide + 1);
+            resetAutoSlide();
+        });
+
+        dots.forEach(dot => {
+            dot.addEventListener("click", () => {
+                showSlide(parseInt(dot.dataset.slide, 10));
+                resetAutoSlide();
+            });
+        });
+
+        // Mobile Touch Swipe Support for Hero Carousel
+        const carouselEl = document.getElementById("hero-carousel");
+        let touchStartX = 0;
+        carouselEl.addEventListener("touchstart", (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        carouselEl.addEventListener("touchend", (e) => {
+            const touchEndX = e.changedTouches[0].screenX;
+            if (touchStartX - touchEndX > 45) {
+                showSlide(currentSlide + 1);
+                resetAutoSlide();
+            } else if (touchEndX - touchStartX > 45) {
+                showSlide(currentSlide - 1);
+                resetAutoSlide();
+            }
+        }, { passive: true });
+
+        resetAutoSlide();
+
+        // ==================== GALLERY ITEMS & CATEGORY FILTERING ====================
+        const galleryItems = [
+            {
+                id: 1,
+                category: "aluminium",
+                catLabel: "Aluminium Doors & Windows",
+                title: "3-Track Domal Sliding Window with Mesh",
+                spec: "Powder-coated charcoal grey Jindal aluminium with 6mm clear toughened glass & SS mosquito net.",
+                img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/800x600/1E293B/F59E0B?text=3-Track+Aluminium+Sliding+Window"
+            },
+            {
+                id: 2,
+                category: "railing",
+                catLabel: "Steel Railings",
+                title: "SS 304 Toughened Glass Balcony Railing",
+                spec: "Grade 304 mirror-finish stainless steel balusters with 12mm clear toughened safety glass.",
+                img: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/800x600/1E293B/38BDF8?text=SS+304+Glass+Balcony+Railing"
+            },
+            {
+                id: 3,
+                category: "almirah",
+                catLabel: "ACP Almirahs & Kitchens",
+                title: "Waterproof Aluminium Modular Kitchen",
+                spec: "Termite-proof heavy aluminium profile cabinets with high-gloss ACP shutters & soft-close channels.",
+                img: "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/800x600/1E293B/34D399?text=Aluminium+Modular+Kitchen"
+            },
+            {
+                id: 4,
+                category: "gates",
+                catLabel: "Gates & Grills",
+                title: "CNC Laser-Cut Modern Main Entrance Gate",
+                spec: "Heavy gauge MS sheet CNC geometric pattern with rust-proof epoxy coating and matte black PU finish.",
+                img: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/800x600/1E293B/A855F7?text=CNC+Laser+Cut+Main+Gate"
+            },
+            {
+                id: 5,
+                category: "aluminium",
+                catLabel: "Aluminium Doors & Windows",
+                title: "Office Frameless & Aluminium Glass Partition",
+                spec: "Slimline black anodized aluminium acoustic partition for modern cabins & showrooms.",
+                img: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/800x600/1E293B/F59E0B?text=Office+Aluminium+Partition"
+            },
+            {
+                id: 6,
+                category: "railing",
+                catLabel: "Steel Railings",
+                title: "Modern Horizontal Pipe Staircase Railing",
+                spec: "Seamless TIG-welded 304 stainless steel staircase railing with brushed satin finish.",
+                img: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/800x600/1E293B/38BDF8?text=Staircase+Steel+Railing"
+            },
+            {
+                id: 7,
+                category: "almirah",
+                catLabel: "ACP Almirahs & Kitchens",
+                title: "Sliding Door Wooden-Finish ACP Wardrobe",
+                spec: "Full-height bedroom almirah fabricated in aluminium sections with scratch-resistant wooden ACP panels.",
+                img: "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/800x600/1E293B/34D399?text=ACP+Sliding+Almirah"
+            },
+            {
+                id: 8,
+                category: "gates",
+                catLabel: "Gates & Grills",
+                title: "SS 304 & MS Designer Window Safety Grills",
+                spec: "High-strength corrosion-resistant window security grills & balcony enclosures.",
+                img: "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/800x600/1E293B/A855F7?text=Designer+Safety+Grills"
+            },
+            {
+                id: 9,
+                category: "aluminium",
+                catLabel: "Aluminium Doors & Windows",
+                title: "Heavy-Duty Casement & Bathroom Louver Doors",
+                spec: "Waterproof aluminium framed frosted glass doors with heavy SS hinges and mortise lock.",
+                img: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/800x600/1E293B/F59E0B?text=Aluminium+Casement+Doors"
+            }
+        ];
+
+        const galleryGrid = document.getElementById("gallery-grid");
+
+        function renderGallery(filter = "all") {
+            const filtered = filter === "all" ? galleryItems : galleryItems.filter(item => item.category === filter);
+            galleryGrid.innerHTML = filtered.map(item => `
+                <article class="gallery-card group steel-glass rounded-2xl overflow-hidden flex flex-col justify-between shadow-lg hover:shadow-amber-500/10 hover:border-amber-400/40">
+                    <div>
+                        <div class="relative aspect-[4/3] overflow-hidden bg-steel-900 cursor-pointer" onclick="openLightbox(${item.id})">
+                            <img src="${item.img}"
+                                 onerror="this.src='${item.fallback}'"
+                                 alt="${item.title}"
+                                 loading="lazy"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-steel-950/90 via-transparent to-transparent"></div>
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-steel-950/80 backdrop-blur-md border border-white/10 text-[11px] font-bold text-amber-400">
+                                ${item.catLabel}
+                            </span>
+                            <button aria-label="Zoom Image" class="absolute bottom-3 right-3 w-9 h-9 rounded-full bg-white/15 backdrop-blur-md text-white hover:bg-amber-500 hover:text-steel-950 flex items-center justify-center transition">
+                                <i class="fa-solid fa-expand text-xs"></i>
+                            </button>
+                        </div>
+                        <div class="p-4 sm:p-5">
+                            <h3 class="font-display font-bold text-base sm:text-lg text-white group-hover:text-amber-300 transition-colors">
+                                ${item.title}
+                            </h3>
+                            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed line-clamp-2">
+                                ${item.spec}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-1 flex items-center gap-2">
+                        <button onclick="inquireWhatsApp('${item.title.replace(/'/g, "\\'")}', '${item.spec.replace(/'/g, "\\'")}')"
+                                class="flex-1 py-2.5 px-4 rounded-xl bg-brand-whatsapp/95 hover:bg-brand-whatsapp text-steel-950 font-extrabold text-xs flex items-center justify-center gap-2 active:scale-95 transition">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                            <span>Query on WhatsApp</span>
+                        </button>
+                        <button onclick="openLightbox(${item.id})" class="py-2.5 px-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-xs font-semibold transition">
+                            View
+                        </button>
+                    </div>
+                </article>
+            `).join("");
+        }
+
+        function filterGallery(category) {
+            document.querySelectorAll(".cat-btn").forEach(btn => {
+                if (btn.dataset.category === category) {
+                    btn.classList.remove("bg-steel-800/80", "text-slate-300", "border", "border-white/10", "font-semibold");
+                    btn.classList.add("bg-amber-500", "text-steel-950", "font-bold", "shadow-lg", "shadow-amber-500/20");
+                } else {
+                    btn.classList.remove("bg-amber-500", "text-steel-950", "font-bold", "shadow-lg", "shadow-amber-500/20");
+                    btn.classList.add("bg-steel-800/80", "text-slate-300", "border", "border-white/10", "font-semibold");
+                }
+            });
+            renderGallery(category);
+        }
+
+        document.querySelectorAll(".cat-btn").forEach(btn => {
+            btn.addEventListener("click", () => filterGallery(btn.dataset.category));
+        });
+
+        // Initial gallery render
+        renderGallery("all");
+
+        // ==================== LIGHTBOX MODAL LOGIC ====================
+        const lightboxModal = document.getElementById("lightbox-modal");
+        function openLightbox(id) {
+            const item = galleryItems.find(x => x.id === id);
+            if (!item) return;
+            document.getElementById("lightbox-img").src = item.img;
+            document.getElementById("lightbox-img").onerror = function() { this.src = item.fallback; };
+            document.getElementById("lightbox-cat").textContent = item.catLabel;
+            document.getElementById("lightbox-title").textContent = item.title;
+            document.getElementById("lightbox-desc").textContent = item.spec;
+            document.getElementById("lightbox-wa-btn").onclick = () => inquireWhatsApp(item.title, item.spec);
+
+            lightboxModal.classList.remove("hidden");
+            lightboxModal.classList.add("flex");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeLightbox() {
+            lightboxModal.classList.add("hidden");
+            lightboxModal.classList.remove("flex");
+            document.body.style.overflow = "";
+        }
+
+        lightboxModal.addEventListener("click", (e) => {
+            if (e.target === lightboxModal) closeLightbox();
+        });
+
+        // ==================== INSTANT QUOTE CALCULATOR LOGIC ====================
+        let calcRate = 420;
+        let calcName = "Aluminium Sliding Window";
+        let calcArea = 65;
+        let calcMult = 1.0;
+        let calcGrade = "Standard Powder Coated";
+
+        function updateEstimate() {
+            const total = Math.round(calcRate * calcArea * calcMult);
+            document.getElementById("estimate-price").textContent = `₹${total.toLocaleString("en-IN")}`;
+            document.getElementById("summary-item").textContent = calcName;
+            document.getElementById("summary-area").textContent = `${calcArea} sq. ft.`;
+            document.getElementById("summary-grade").textContent = calcGrade;
+        }
+
+        document.querySelectorAll(".calc-type-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".calc-type-btn").forEach(b => {
+                    b.classList.remove("bg-amber-500", "text-steel-950", "font-bold");
+                    b.classList.add("bg-steel-800", "text-slate-300", "border", "border-white/10", "font-semibold");
+                });
+                btn.classList.remove("bg-steel-800", "text-slate-300", "border", "border-white/10", "font-semibold");
+                btn.classList.add("bg-amber-500", "text-steel-950", "font-bold");
+
+                calcRate = parseFloat(btn.dataset.rate);
+                calcName = btn.dataset.name;
+                updateEstimate();
+            });
+        });
+
+        document.getElementById("area-slider").addEventListener("input", (e) => {
+            calcArea = parseInt(e.target.value, 10);
+            document.getElementById("area-value").textContent = calcArea;
+            updateEstimate();
+        });
+
+        document.querySelectorAll(".calc-grade-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".calc-grade-btn").forEach(b => {
+                    b.classList.remove("bg-white/15", "border-amber-400", "text-white", "font-bold");
+                    b.classList.add("bg-steel-800", "border-white/10", "text-slate-300", "font-semibold");
+                });
+                btn.classList.remove("bg-steel-800", "border-white/10", "text-slate-300", "font-semibold");
+                btn.classList.add("bg-white/15", "border-amber-400", "text-white", "font-bold");
+
+                calcMult = parseFloat(btn.dataset.mult);
+                calcGrade = btn.dataset.grade;
+                updateEstimate();
+            });
+        });
+
+        function sendEstimateToWhatsApp() {
+            const total = Math.round(calcRate * calcArea * calcMult).toLocaleString("en-IN");
+            const msg = `Hello *Swastik Fabrication*! 📐\n\nI generated an instant rough estimate on your website:\n• *Product:* ${calcName}\n• *Approx. Area:* ${calcArea} sq. ft.\n• *Finish Grade:* ${calcGrade}\n• *Estimated Budget:* ₹${total}\n\nPlease schedule a free site measurement visit!`;
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+        }
+
+        // ==================== CONTACT FORM TO WHATSAPP ====================
+        document.getElementById("whatsapp-contact-form").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const name = document.getElementById("cust-name").value.trim();
+            const city = document.getElementById("cust-city").value.trim();
+            const product = document.getElementById("cust-product").value;
+            const details = document.getElementById("cust-msg").value.trim() || "Please share catalog and best rates.";
+
+            const msg = `Hello *Swastik Fabrication*! 👋\n\n*New Customer Inquiry*\n• *Name:* ${name}\n• *Location:* ${city}\n• *Category:* ${product}\n• *Requirement:* ${details}`;
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+        });
+
+        // ==================== ACTIVE SCROLL SPY FOR DESKTOP & MOBILE APP BOTTOM NAV ====================
+        const sections = ["home", "gallery", "service", "contact"];
+        const desktopLinks = document.querySelectorAll(".nav-link");
+        const mobileLinks = document.querySelectorAll(".mobile-nav-item");
+
+        function updateActiveNav() {
+            let currentSection = "home";
+            const scrollPos = window.scrollY + 180;
+
+            sections.forEach(id => {
+                const el = document.getElementById(id);
+                if (el && el.offsetTop <= scrollPos) {
+                    currentSection = id;
+                }
+            });
+
+            // Desktop active link
+            desktopLinks.forEach(link => {
+                if (link.dataset.target === currentSection) {
+                    link.classList.remove("text-slate-300");
+                    link.classList.add("text-amber-400");
+                } else {
+                    link.classList.remove("text-amber-400");
+                    link.classList.add("text-slate-300");
+                }
+            });
+
+            // Mobile App Bottom Bar active tab
+            mobileLinks.forEach(link => {
+                const iconBg = link.querySelector(".nav-icon-bg");
+                if (link.dataset.target === currentSection) {
+                    link.classList.remove("text-slate-400");
+                    link.classList.add("text-amber-400");
+                    iconBg?.classList.add("bg-amber-500/15");
+                } else {
+                    link.classList.remove("text-amber-400");
+                    link.classList.add("text-slate-400");
+                    iconBg?.classList.remove("bg-amber-500/15");
+                }
+            });
+        }
+
+        window.addEventListener("scroll", updateActiveNav, { passive: true });
+
+        // ==================== SCROLL REVEAL ANIMATION ====================
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("active");
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll(".reveal-up").forEach(el => revealObserver.observe(el));
+
+        // Dynamic Copyright Year
+        document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

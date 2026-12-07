@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Gallery & Catalog | Swastik Fabrication - Vinod Kumawat</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display, Plus Jakarta Sans, Inter & Oswald -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                        arch: ['Oswald', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#090C10',
+                        steel: {
+                            950: '#090C10',
+                            900: '#161B24',
+                            800: '#1E2532',
+                            700: '#2E384A',
+                        },
+                        gold: {
+                            400: '#F59E0B',
+                            500: '#D4AF37',
+                            600: '#B8962E',
+                        },
+                        cobalt: '#3B82F6',
+                        silver: '#E2E8F0',
+                        brand: {
+                            amber: '#F59E0B',
+                            whatsapp: '#25D366',
+                            whatsappDark: '#1DA851',
+                        }
+                    },
+                    animation: {
+                        'ken-burns': 'kenBurns 14s ease-in-out infinite alternate',
+                        'float': 'float 4s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        kenBurns: {
+                            '0%': { transform: 'scale(1) translate(0, 0)' },
+                            '100%': { transform: 'scale(1.08) translate(-1%, -1%)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-6px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Hide scrollbars for horizontal mobile app strips */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Custom sleek scrollbar for desktop sidebar */
+        .sidebar-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        .sidebar-scroll::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.02);
+        }
+        .sidebar-scroll::-webkit-scrollbar-thumb {
+            background: rgba(212, 175, 55, 0.35);
+            border-radius: 9999px;
+        }
+
+        /* Architectural Brushed Steel Glassmorphism */
+        .steel-glass {
+            background: rgba(22, 27, 36, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .gold-border-glow {
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            box-shadow: 0 12px 40px -10px rgba(0, 0, 0, 0.75), 0 0 24px rgba(212, 175, 55, 0.08);
+        }
+
+        /* Native Mobile App Bottom Navigation Bar */
+        .app-bottom-nav {
+            background: rgba(9, 12, 16, 0.96);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.6);
+        }
+
+        /* Subtle Architectural Blueprint Grid Background */
+        .blueprint-grid {
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.024) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
+            background-size: 36px 36px;
+        }
+
+        /* Smooth Accordion Transition */
+        .subcat-panel {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+            opacity: 0;
+        }
+        .subcat-panel.open {
+            max-height: 320px;
+            opacity: 1;
+        }
+
+        /* Card Entrance Animation */
+        @keyframes cardFadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        .catalog-card-anim {
+            animation: cardFadeUp 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Safe Bottom Padding for Mobile Bottom Bar */
+        body {
+            padding-bottom: 80px;
+        }
+        @media (min-width: 768px) {
+            body {
+                padding-bottom: 0;
+            }
+        }
+    </style>
+</head>
+<body class="bg-obsidian text-silver antialiased selection:bg-gold-500 selection:text-obsidian overflow-x-hidden blueprint-grid">
+
+    <!-- ==================== DESKTOP & MOBILE TOP APP HEADER ==================== -->
+    <header id="top-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-obsidian/90 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="index.html" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 md:w-11 md:h-11 rounded-xl bg-gradient-to-br from-amber-400 via-gold-500 to-amber-600 flex items-center justify-center shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-transform">
+                    <svg class="w-6 h-6 text-obsidian" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3v18M3 12h18"/>
+                        <path d="M12 3h6M12 21H6M3 12V6M21 12v6"/>
+                        <circle cx="12" cy="12" r="2.5" fill="currentColor"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-display font-extrabold text-lg md:text-xl tracking-tight text-white block leading-none">
+                        SWASTIK <span class="text-gold-500">FABRICATION</span>
+                    </span>
+                    <span class="text-[10px] md:text-xs font-medium tracking-widest uppercase text-slate-400 block mt-0.5">
+                        Aluminium & Steel Engineering
+                    </span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Links (Gallery Active) -->
+            <nav class="hidden md:flex items-center gap-8">
+                <a href="../index.html" class="text-sm font-semibold text-slate-300 hover:text-gold-500 transition-colors">Home</a>
+                <a href="gallery.html" aria-current="page" class="text-sm font-bold text-gold-500 relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-gold-500 after:rounded-full">Gallery</a>
+                <a href="service.html" class="text-sm font-semibold text-slate-300 hover:text-gold-500 transition-colors">Service</a>
+                <a href="contact.html" class="text-sm font-semibold text-slate-300 hover:text-gold-500 transition-colors">Contact Us</a>
+            </nav>
+
+            <!-- Action Buttons (Desktop & Mobile Quick App Actions) -->
+            <div class="flex items-center gap-2.5">
+                <a href="tel:+919799172688" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-slate-200 transition-all">
+                    <i class="fa-solid fa-phone text-gold-500"></i>
+                    <span>9799172688</span>
+                </a>
+                <!-- Mobile 1-Tap Call Icon -->
+                <a href="tel:+919799172688" aria-label="Call Swastik Fabrication" class="sm:hidden w-9 h-9 rounded-full bg-white/10 border border-white/10 flex items-center justify-center text-gold-500 active:scale-95 transition">
+                    <i class="fa-solid fa-phone text-sm"></i>
+                </a>
+                <!-- Direct WhatsApp Header Button -->
+                <button onclick="openWhatsAppGeneral()" class="inline-flex items-center gap-2 px-3.5 py-2 md:px-5 md:py-2.5 rounded-xl bg-brand-whatsapp hover:bg-brand-whatsappDark text-obsidian font-bold text-xs md:text-sm shadow-lg shadow-emerald-500/20 active:scale-95 transition-all">
+                    <i class="fa-brands fa-whatsapp text-base md:text-lg"></i>
+                    <span class="hidden xs:inline sm:inline">WhatsApp</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== NATIVE MOBILE APP BOTTOM NAVIGATION BAR ==================== -->
+    <nav aria-label="Mobile App Navigation" class="md:hidden fixed bottom-0 left-0 right-0 z-50 app-bottom-nav border-t border-white/10 px-2 py-1.5">
+        <div class="grid grid-cols-4 gap-1 max-w-md mx-auto">
+            <a href="index.html" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 hover:text-white active:scale-95 transition-all">
+                <div class="w-8 h-6 rounded-full flex items-center justify-center mb-0.5">
+                    <i class="fa-solid fa-house text-sm"></i>
+                </div>
+                <span class="text-[11px] font-medium tracking-tight">Home</span>
+            </a>
+            <a href="gallery.html" aria-current="page" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-gold-500 active:scale-95 transition-all">
+                <div class="w-9 h-6 rounded-full flex items-center justify-center bg-gold-500/20 border border-gold-500/40 mb-0.5 shadow-sm shadow-amber-500/20">
+                    <i class="fa-solid fa-images text-sm"></i>
+                </div>
+                <span class="text-[11px] font-bold tracking-tight">Gallery</span>
+            </a>
+            <a href="service.html" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 hover:text-white active:scale-95 transition-all">
+                <div class="w-8 h-6 rounded-full flex items-center justify-center mb-0.5">
+                    <i class="fa-solid fa-compass-drafting text-sm"></i>
+                </div>
+                <span class="text-[11px] font-medium tracking-tight">Service</span>
+            </a>
+            <a href="contact.html" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 hover:text-white active:scale-95 transition-all">
+                <div class="w-8 h-6 rounded-full flex items-center justify-center mb-0.5">
+                    <i class="fa-solid fa-headset text-sm"></i>
+                </div>
+                <span class="text-[11px] font-medium tracking-tight">Contact Us</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- ==================== 1. FULL-SIZE GALLERY CAROUSEL SLIDER ==================== -->
+    <section id="gallery-hero" class="relative pt-16 md:pt-20 overflow-hidden border-b border-white/10">
+        <div id="hero-carousel" class="relative w-full h-[78vh] min-h-[520px] max-h-[760px] select-none">
+            <div id="slides-wrapper" class="relative w-full h-full">
+
+                <!-- Slide 1: Aluminium Door & Sliding -->
+                <div class="carousel-slide absolute inset-0 transition-opacity duration-700 ease-out opacity-100 z-10" data-index="0">
+                    <div class="absolute inset-0 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1700&q=85"
+                             onerror="this.src='https://placehold.co/1600x900/161B24/D4AF37?text=Aluminium+Door+%26+Sliding+Systems'"
+                             alt="Architectural Aluminium Door & Sliding Windows"
+                             class="w-full h-full object-cover animate-ken-burns opacity-60">
+                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/65 to-obsidian/30"></div>
+                        <div class="absolute inset-0 bg-gradient-to-r from-obsidian/95 via-obsidian/55 to-transparent"></div>
+                    </div>
+                    <div class="relative h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-end pb-20 md:justify-center md:pb-0">
+                        <div class="max-w-2xl space-y-4 md:space-y-5">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-3.5 py-1 rounded-full bg-gold-500/20 border border-gold-500/40 text-gold-500 text-xs font-bold uppercase tracking-wider">
+                                    01 • Aluminium Door & Sliding
+                                </span>
+                                <span class="px-3 py-1 rounded-full bg-white/10 text-slate-200 text-xs font-medium">
+                                    3-Track • Casement • Office Partitions
+                                </span>
+                            </div>
+                            <h1 class="font-serif font-bold text-3xl sm:text-5xl lg:text-6xl text-white leading-[1.12]">
+                                Precision <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-gold-500 to-amber-500">Aluminium Doors</span> & Sliding Systems
+                            </h1>
+                            <p class="text-slate-300 text-sm sm:text-base md:text-lg leading-relaxed max-w-xl">
+                                Heavy-duty Jindal aluminium sliding windows, soundproof acoustic office partitions, and weather-sealed casement doors crafted for modern architecture.
+                            </p>
+                            <div class="flex flex-wrap items-center gap-3 pt-2">
+                                <button onclick="inquireWhatsApp('Aluminium Door & Sliding Systems', 'SF-CAT-01', 'Heavy-duty Jindal aluminium sliding windows, doors & office partitions')"
+                                        class="group inline-flex items-center justify-center gap-2.5 px-6 py-3.5 md:py-4 rounded-2xl bg-brand-whatsapp hover:bg-brand-whatsappDark text-obsidian font-extrabold text-sm md:text-base shadow-xl shadow-emerald-500/25 active:scale-95 transition-all">
+                                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                                    <span>Query on WhatsApp</span>
+                                    <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                                </button>
+                                <button onclick="selectCategoryAndScroll('aluminium')"
+                                        class="inline-flex items-center justify-center gap-2 px-5 py-3.5 md:py-4 rounded-2xl bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/15 text-white font-bold text-sm active:scale-95 transition-all">
+                                    <i class="fa-solid fa-layer-group text-gold-500"></i>
+                                    <span>Browse Aluminium</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 2: Domal Grey & Domal Wooden Series -->
+                <div class="carousel-slide absolute inset-0 transition-opacity duration-700 ease-out opacity-0 pointer-events-none z-0" data-index="1">
+                    <div class="absolute inset-0 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1700&q=85"
+                             onerror="this.src='https://placehold.co/1600x900/161B24/D4AF37?text=Domal+Grey+%26+Wooden+Series'"
+                             alt="Domal Grey and Domal Wooden Luxury Windows"
+                             class="w-full h-full object-cover animate-ken-burns opacity-60">
+                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/65 to-obsidian/30"></div>
+                        <div class="absolute inset-0 bg-gradient-to-r from-obsidian/95 via-obsidian/55 to-transparent"></div>
+                    </div>
+                    <div class="relative h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-end pb-20 md:justify-center md:pb-0">
+                        <div class="max-w-2xl space-y-4 md:space-y-5">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-3.5 py-1 rounded-full bg-cobalt/20 border border-cobalt/40 text-blue-300 text-xs font-bold uppercase tracking-wider">
+                                    02 • Domal Architectural Series
+                                </span>
+                                <span class="px-3 py-1 rounded-full bg-white/10 text-slate-200 text-xs font-medium">
+                                    Domal Grey • Domal Wooden Finish
+                                </span>
+                            </div>
+                            <h2 class="font-serif font-bold text-3xl sm:text-5xl lg:text-6xl text-white leading-[1.12]">
+                                Luxury <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-gold-500 to-amber-500">Domal Grey & Wooden</span> Profiles
+                            </h2>
+                            <p class="text-slate-300 text-sm sm:text-base md:text-lg leading-relaxed max-w-xl">
+                                European-standard EPDM gasket sealed Domal sections in anodized charcoal grey and natural teak wood grain finishes with zero air or dust leakage.
+                            </p>
+                            <div class="flex flex-wrap items-center gap-3 pt-2">
+                                <button onclick="inquireWhatsApp('Domal Grey & Domal Wooden Windows', 'SF-CAT-02', 'European-standard Domal series in Charcoal Grey & Wood-Grain finish')"
+                                        class="group inline-flex items-center justify-center gap-2.5 px-6 py-3.5 md:py-4 rounded-2xl bg-brand-whatsapp hover:bg-brand-whatsappDark text-obsidian font-extrabold text-sm md:text-base shadow-xl shadow-emerald-500/25 active:scale-95 transition-all">
+                                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                                    <span>Query on WhatsApp</span>
+                                    <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                                </button>
+                                <button onclick="selectCategoryAndScroll('domal')"
+                                        class="inline-flex items-center justify-center gap-2 px-5 py-3.5 md:py-4 rounded-2xl bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/15 text-white font-bold text-sm active:scale-95 transition-all">
+                                    <i class="fa-solid fa-layer-group text-gold-500"></i>
+                                    <span>Browse Domal</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 3: Stainless Steel Railings, Gates & Toughened Glass -->
+                <div class="carousel-slide absolute inset-0 transition-opacity duration-700 ease-out opacity-0 pointer-events-none z-0" data-index="2">
+                    <div class="absolute inset-0 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1700&q=85"
+                             onerror="this.src='https://placehold.co/1600x900/161B24/D4AF37?text=SS+304+Railings+%26+Toughened+Glass'"
+                             alt="Stainless Steel 304 Railings and Toughened Glass"
+                             class="w-full h-full object-cover animate-ken-burns opacity-60">
+                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/65 to-obsidian/30"></div>
+                        <div class="absolute inset-0 bg-gradient-to-r from-obsidian/95 via-obsidian/55 to-transparent"></div>
+                    </div>
+                    <div class="relative h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-end pb-20 md:justify-center md:pb-0">
+                        <div class="max-w-2xl space-y-4 md:space-y-5">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-3.5 py-1 rounded-full bg-gold-500/20 border border-gold-500/40 text-gold-500 text-xs font-bold uppercase tracking-wider">
+                                    03 & 04 • Steel & Toughened Glass
+                                </span>
+                                <span class="px-3 py-1 rounded-full bg-white/10 text-slate-200 text-xs font-medium">
+                                    SS 304 Railings • CNC Steel Gates • Tuffan Glass
+                                </span>
+                            </div>
+                            <h2 class="font-serif font-bold text-3xl sm:text-5xl lg:text-6xl text-white leading-[1.12]">
+                                Grade 304 <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-gold-500 to-amber-500">Steel Gates</span> & Toughened Glass Railings
+                            </h2>
+                            <p class="text-slate-300 text-sm sm:text-base md:text-lg leading-relaxed max-w-xl">
+                                Seamless argon-welded stainless steel staircase railings, 12mm toughened glass balcony balustrades, Tuffan partitions, and heavy designer main gates.
+                            </p>
+                            <div class="flex flex-wrap items-center gap-3 pt-2">
+                                <button onclick="inquireWhatsApp('SS 304 Railings, Steel Gates & Toughened Glass', 'SF-CAT-03', 'Grade 304 stainless steel railings, main gates & 12mm toughened glass')"
+                                        class="group inline-flex items-center justify-center gap-2.5 px-6 py-3.5 md:py-4 rounded-2xl bg-brand-whatsapp hover:bg-brand-whatsappDark text-obsidian font-extrabold text-sm md:text-base shadow-xl shadow-emerald-500/25 active:scale-95 transition-all">
+                                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                                    <span>Query on WhatsApp</span>
+                                    <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                                </button>
+                                <button onclick="selectCategoryAndScroll('steel')"
+                                        class="inline-flex items-center justify-center gap-2 px-5 py-3.5 md:py-4 rounded-2xl bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/15 text-white font-bold text-sm active:scale-95 transition-all">
+                                    <i class="fa-solid fa-layer-group text-gold-500"></i>
+                                    <span>Browse Steel & Glass</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 4: ACP Almirah, Kitchen Cabinet & False Ceiling -->
+                <div class="carousel-slide absolute inset-0 transition-opacity duration-700 ease-out opacity-0 pointer-events-none z-0" data-index="3">
+                    <div class="absolute inset-0 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1700&q=85"
+                             onerror="this.src='https://placehold.co/1600x900/161B24/D4AF37?text=ACP+Kitchen+Cabinet+%26+Almirah'"
+                             alt="ACP Modular Kitchen Cabinet and Almirah"
+                             class="w-full h-full object-cover animate-ken-burns opacity-60">
+                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/65 to-obsidian/30"></div>
+                        <div class="absolute inset-0 bg-gradient-to-r from-obsidian/95 via-obsidian/55 to-transparent"></div>
+                    </div>
+                    <div class="relative h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-end pb-20 md:justify-center md:pb-0">
+                        <div class="max-w-2xl space-y-4 md:space-y-5">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-3.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold uppercase tracking-wider">
+                                    05, 06 & 07 • Interiors & ACP Works
+                                </span>
+                                <span class="px-3 py-1 rounded-full bg-white/10 text-slate-200 text-xs font-medium">
+                                    ACP Almirah • Kitchen Cabinets • False Ceiling
+                                </span>
+                            </div>
+                            <h2 class="font-serif font-bold text-3xl sm:text-5xl lg:text-6xl text-white leading-[1.12]">
+                                Waterproof <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-gold-500 to-amber-500">ACP Kitchens</span>, Almirahs & Wall Panels
+                            </h2>
+                            <p class="text-slate-300 text-sm sm:text-base md:text-lg leading-relaxed max-w-xl">
+                                100% termite-proof aluminium profile modular kitchens, sliding ACP wardrobes, and architectural false ceiling & WPC/ACP wall paneling.
+                            </p>
+                            <div class="flex flex-wrap items-center gap-3 pt-2">
+                                <button onclick="inquireWhatsApp('ACP Kitchen Cabinet, Almirah & False Ceiling', 'SF-CAT-05', 'Waterproof ACP modular kitchen, almirah & false ceiling wall panels')"
+                                        class="group inline-flex items-center justify-center gap-2.5 px-6 py-3.5 md:py-4 rounded-2xl bg-brand-whatsapp hover:bg-brand-whatsappDark text-obsidian font-extrabold text-sm md:text-base shadow-xl shadow-emerald-500/25 active:scale-95 transition-all">
+                                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                                    <span>Query on WhatsApp</span>
+                                    <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                                </button>
+                                <button onclick="selectCategoryAndScroll('acp-kitchen')"
+                                        class="inline-flex items-center justify-center gap-2 px-5 py-3.5 md:py-4 rounded-2xl bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/15 text-white font-bold text-sm active:scale-95 transition-all">
+                                    <i class="fa-solid fa-layer-group text-gold-500"></i>
+                                    <span>Browse ACP & Ceiling</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Carousel Left/Right Navigation Buttons -->
+            <button id="prev-slide" aria-label="Previous Slide" class="hidden md:flex absolute left-6 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full steel-glass items-center justify-center text-white hover:bg-gold-500 hover:text-obsidian transition-all">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button id="next-slide" aria-label="Next Slide" class="hidden md:flex absolute right-6 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full steel-glass items-center justify-center text-white hover:bg-gold-500 hover:text-obsidian transition-all">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
+            <!-- Bottom Indicators & Slide Counter -->
+            <div class="absolute bottom-6 left-0 right-0 z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+                <div class="flex items-center gap-2.5" id="carousel-dots">
+                    <button class="carousel-dot h-2.5 w-8 rounded-full bg-gold-500 transition-all" data-slide="0" aria-label="Slide 1"></button>
+                    <button class="carousel-dot h-2.5 w-2.5 rounded-full bg-white/30 hover:bg-white/60 transition-all" data-slide="1" aria-label="Slide 2"></button>
+                    <button class="carousel-dot h-2.5 w-2.5 rounded-full bg-white/30 hover:bg-white/60 transition-all" data-slide="2" aria-label="Slide 3"></button>
+                    <button class="carousel-dot h-2.5 w-2.5 rounded-full bg-white/30 hover:bg-white/60 transition-all" data-slide="3" aria-label="Slide 4"></button>
+                </div>
+                <div class="text-xs font-mono text-slate-300 bg-steel-900/90 px-3.5 py-1.5 rounded-full border border-white/10">
+                    SHOWCASE <span id="slide-counter" class="text-gold-500 font-bold">01</span> / 04
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 2. MAIN CATALOG WORKSPACE: LEFT SIDEBAR (SEARCH + 7 CATEGORIES) + GALLERY GRID ==================== -->
+    <main id="catalog-workspace" class="py-10 md:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Mobile Sticky App Search & Category Drawer Bar (<1024px) -->
+        <div class="lg:hidden sticky top-16 z-30 bg-obsidian/95 backdrop-blur-md py-3 -mx-4 px-4 border-b border-white/10 mb-6 space-y-2.5">
+            <div class="flex items-center gap-2">
+                <!-- Mobile Top-Left Find Search Input -->
+                <div class="relative flex-1">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gold-500 text-xs"></i>
+                    <input id="mobile-find-input" type="text" placeholder="Find design, material, code..."
+                           class="w-full pl-9 pr-8 py-2.5 rounded-xl bg-steel-900 border border-white/15 text-white text-xs placeholder-slate-400 focus:outline-none focus:border-gold-500 transition">
+                    <button id="mobile-clear-search" onclick="clearSearch()" aria-label="Clear search" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs">
+                        <i class="fa-solid fa-circle-xmark"></i>
+                    </button>
+                </div>
+                <!-- Open Full Category Menu Drawer Button -->
+                <button onclick="toggleMobileSidebar(true)" class="shrink-0 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-gold-500 text-obsidian font-extrabold text-xs shadow-lg active:scale-95 transition">
+                    <i class="fa-solid fa-bars-staggered"></i>
+                    <span>Categories (7)</span>
+                </button>
+            </div>
+            <!-- Horizontal Quick Category Pills for 1-Thumb Mobile App Browsing -->
+            <div id="mobile-quick-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+
+        <!-- Desktop & Tablet 2-Column Layout -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+            <!-- ========== LEFT SIDEBAR MENU (TOP-LEFT FIND SEARCH + 7 CATEGORIES & SUBCATEGORIES) ========== -->
+            <aside id="desktop-sidebar" class="hidden lg:block lg:col-span-4 xl:col-span-3 sticky top-24 steel-glass gold-border-glow rounded-3xl p-5 space-y-5">
+                <!-- Top-Left Find Search Bar -->
+                <div>
+                    <label for="desktop-find-input" class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-gold-500 mb-2">
+                        <span><i class="fa-solid fa-magnifying-glass mr-1.5"></i>Find in Gallery</span>
+                        <span id="sidebar-match-badge" class="text-slate-400 font-mono">28 Items</span>
+                    </label>
+                    <div class="relative">
+                        <i class="fa-solid fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                        <input id="desktop-find-input" type="text" placeholder="Find window, domal, gate..."
+                               class="w-full pl-9 pr-9 py-3 rounded-xl bg-obsidian/90 border border-white/15 text-white text-xs placeholder-slate-500 focus:outline-none focus:border-gold-500 transition">
+                        <button id="desktop-clear-search" onclick="clearSearch()" aria-label="Clear search" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-gold-500 text-xs">
+                            <i class="fa-solid fa-circle-xmark"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Categories Header -->
+                <div class="flex items-center justify-between pt-1 border-t border-white/10">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-white">Product Categories</span>
+                    <button onclick="resetAllFilters()" class="text-[11px] font-semibold text-gold-500 hover:underline">Reset All</button>
+                </div>
+
+                <!-- 7 Categories + Subcategories Tree Menu -->
+                <nav aria-label="Gallery Categories" id="desktop-category-tree" class="space-y-1.5 max-h-[62vh] overflow-y-auto sidebar-scroll pr-1">
+                    <!-- Rendered dynamically via JS -->
+                </nav>
+
+                <!-- Workshop Direct Help Mini Card inside Sidebar -->
+                <div class="p-4 rounded-2xl bg-gradient-to-br from-steel-800 to-obsidian border border-white/10 space-y-2.5">
+                    <div class="text-xs font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-compass-drafting text-gold-500"></i>
+                        <span>Need Custom Size?</span>
+                    </div>
+                    <p class="text-[11px] text-slate-400 leading-relaxed">
+                        Share your photo or rough measurement with <strong class="text-slate-200">Vinod Kumawat</strong> for an instant estimate.
+                    </p>
+                    <button onclick="openWhatsAppGeneral()" class="w-full py-2.5 px-3 rounded-xl bg-brand-whatsapp hover:bg-brand-whatsappDark text-obsidian font-extrabold text-xs flex items-center justify-center gap-1.5 transition">
+                        <i class="fa-brands fa-whatsapp text-sm"></i>
+                        <span>Ask on WhatsApp</span>
+                    </button>
+                </div>
+            </aside>
+
+            <!-- ========== RIGHT MAIN GALLERY DISPLAY AREA ========== -->
+            <div class="lg:col-span-8 xl:col-span-9 space-y-6">
+                <!-- Active Filter Breadcrumb & Sort/Count Header -->
+                <div class="steel-glass rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <div class="flex items-center gap-2 text-xs text-slate-400">
+                            <span>Catalog</span>
+                            <i class="fa-solid fa-chevron-right text-[10px] text-slate-600"></i>
+                            <span id="active-breadcrumb" class="text-gold-500 font-bold">All Categories (7)</span>
+                        </div>
+                        <h2 id="active-section-heading" class="font-serif font-bold text-xl sm:text-2xl text-white mt-1">
+                            Complete Fabrication Gallery
+                        </h2>
+                    </div>
+
+                    <div class="flex items-center gap-2.5 self-start sm:self-center">
+                        <span class="px-3 py-1.5 rounded-xl bg-obsidian/80 border border-white/10 text-xs font-semibold text-slate-300">
+                            Showing <strong id="visible-count" class="text-gold-500">28</strong> Designs
+                        </span>
+                        <button id="reset-filter-pill" onclick="resetAllFilters()" class="hidden px-3 py-1.5 rounded-xl bg-gold-500/15 hover:bg-gold-500 text-gold-500 hover:text-obsidian border border-gold-500/30 text-xs font-bold transition">
+                            <i class="fa-solid fa-rotate-left mr-1"></i>Show All
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Subcategory Quick Filter Bar (Appears when a parent category with subcategories is active) -->
+                <div id="active-subcat-bar" class="hidden flex-wrap items-center gap-2">
+                    <!-- Dynamically populated -->
+                </div>
+
+                <!-- Responsive Gallery Cards Grid -->
+                <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 md:gap-6">
+                    <!-- Populated via JS -->
+                </div>
+
+                <!-- Empty Search State -->
+                <div id="empty-state" class="hidden steel-glass rounded-3xl p-10 text-center space-y-4">
+                    <div class="w-16 h-16 rounded-2xl bg-gold-500/15 text-gold-500 flex items-center justify-center text-2xl mx-auto">
+                        <i class="fa-solid fa-magnifying-glass-minus"></i>
+                    </div>
+                    <h3 class="font-serif font-bold text-xl text-white">No Matching Designs Found</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 max-w-md mx-auto">
+                        We couldn't find any item matching "<span id="empty-search-term" class="text-gold-500 font-semibold"></span>". Reset filters or ask us directly on WhatsApp for custom fabrication!
+                    </p>
+                    <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                        <button onclick="resetAllFilters()" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-xs transition">
+                            Reset Search & Filters
+                        </button>
+                        <button onclick="openWhatsAppGeneral()" class="px-5 py-2.5 rounded-xl bg-brand-whatsapp text-obsidian font-extrabold text-xs flex items-center gap-2 transition">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                            <span>Request Custom Design</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ==================== MOBILE SLIDE-OVER CATEGORY DRAWER (<1024px) ==================== -->
+    <div id="mobile-sidebar-overlay" class="fixed inset-0 z-50 hidden lg:hidden">
+        <!-- Backdrop -->
+        <div onclick="toggleMobileSidebar(false)" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+        <!-- Drawer Panel -->
+        <div class="relative w-[86%] max-w-sm h-full bg-steel-900 border-r border-white/15 p-5 flex flex-col justify-between overflow-y-auto">
+            <div class="space-y-4">
+                <div class="flex items-center justify-between pb-3 border-b border-white/10">
+                    <div>
+                        <span class="text-[10px] uppercase tracking-widest text-gold-500 font-bold block">Swastik Catalog</span>
+                        <h3 class="font-display font-extrabold text-lg text-white">Categories & Subcategories</h3>
+                    </div>
+                    <button onclick="toggleMobileSidebar(false)" aria-label="Close Menu" class="w-9 h-9 rounded-xl bg-white/10 text-white flex items-center justify-center">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <!-- Mobile Drawer Category Tree -->
+                <nav id="mobile-category-tree" class="space-y-1.5">
+                    <!-- Rendered dynamically via JS -->
+                </nav>
+            </div>
+
+            <div class="pt-4 mt-4 border-t border-white/10 flex gap-2">
+                <button onclick="resetAllFilters(); toggleMobileSidebar(false);" class="flex-1 py-3 rounded-xl bg-white/10 text-white font-bold text-xs">
+                    Show All (28)
+                </button>
+                <button onclick="toggleMobileSidebar(false)" class="flex-1 py-3 rounded-xl bg-gold-500 text-obsidian font-extrabold text-xs">
+                    View Results
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== FULL-SCREEN LIGHTBOX MODAL ==================== -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/95 backdrop-blur-md p-3 sm:p-6">
+        <div class="relative w-full max-w-4xl bg-steel-900 border border-white/15 rounded-3xl overflow-hidden shadow-2xl">
+            <!-- Top Bar inside Lightbox -->
+            <div class="flex items-center justify-between px-5 py-3.5 bg-obsidian/90 border-b border-white/10">
+                <div class="flex items-center gap-2.5">
+                    <span id="lb-code" class="px-2.5 py-1 rounded-lg bg-gold-500/20 text-gold-500 font-mono font-bold text-xs"></span>
+                    <span id="lb-cat" class="text-xs text-slate-300 font-semibold"></span>
+                </div>
+                <button onclick="closeLightbox()" aria-label="Close Lightbox" class="w-9 h-9 rounded-full bg-white/10 hover:bg-gold-500 hover:text-obsidian text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Image Stage with Prev/Next -->
+            <div class="relative aspect-[16/10] w-full bg-obsidian flex items-center justify-center overflow-hidden">
+                <img id="lb-img" src="" alt="Full Size Design Preview" class="w-full h-full object-cover">
+                <button onclick="navigateLightbox(-1)" aria-label="Previous Image" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/65 hover:bg-gold-500 text-white hover:text-obsidian flex items-center justify-center transition">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button onclick="navigateLightbox(1)" aria-label="Next Image" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/65 hover:bg-gold-500 text-white hover:text-obsidian flex items-center justify-center transition">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+
+            <!-- Details & Direct WhatsApp Query Footer -->
+            <div class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-steel-900">
+                <div class="space-y-1">
+                    <h3 id="lb-title" class="font-serif font-bold text-xl sm:text-2xl text-white"></h3>
+                    <p id="lb-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+                </div>
+                <button id="lb-wa-btn" class="shrink-0 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-brand-whatsapp hover:bg-brand-whatsappDark text-obsidian font-extrabold text-sm shadow-lg shadow-emerald-500/20 active:scale-95 transition">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>Query This Design</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MATCHING FOOTER WITH ALL PAGE LINKS, SOCIAL MEDIA & GOOGLE MAP ==================== -->
+    <footer class="bg-obsidian border-t border-white/10 pt-14 pb-10 mt-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+                <!-- Col 1: Brand & Social Media Links -->
+                <div class="lg:col-span-4 space-y-4">
+                    <a href="index.html" class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center">
+                            <svg class="w-6 h-6 text-obsidian" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 3v18M3 12h18"/>
+                                <path d="M12 3h6M12 21H6M3 12V6M21 12v6"/>
+                                <circle cx="12" cy="12" r="2.5" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="font-display font-extrabold text-lg text-white block leading-none">SWASTIK <span class="text-gold-500">FABRICATION</span></span>
+                            <span class="text-[11px] text-slate-400 block mt-0.5">Prop. Vinod Kumawat • 9+ Years Exp.</span>
+                        </div>
+                    </a>
+                    <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">
+                        Trusted specialists in Aluminium Doors & Sliding Windows, Domal Grey & Wooden Series, SS 304 Railings, Toughened Glass, ACP Almirahs, Modular Kitchens, and False Ceilings in Neem Ka Thana, Sikar.
+                    </p>
+                    <!-- Social Media Icons -->
+                    <div class="flex items-center gap-3 pt-1">
+                        <a href="https://wa.me/919799172688" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-brand-whatsapp hover:text-obsidian text-slate-300 flex items-center justify-center transition-all">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                        </a>
+                        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-pink-600 hover:text-white text-slate-300 flex items-center justify-center transition-all">
+                            <i class="fa-brands fa-instagram text-lg"></i>
+                        </a>
+                        <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-blue-600 hover:text-white text-slate-300 flex items-center justify-center transition-all">
+                            <i class="fa-brands fa-facebook-f text-base"></i>
+                        </a>
+                        <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-red-600 hover:text-white text-slate-300 flex items-center justify-center transition-all">
+                            <i class="fa-brands fa-youtube text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Col 2: Quick Pages Links -->
+                <div class="lg:col-span-2 space-y-3">
+                    <h4 class="font-display font-bold text-sm uppercase tracking-wider text-white">Quick Pages</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="index.html" class="hover:text-gold-500 transition-colors flex items-center gap-2"><i class="fa-solid fa-angle-right text-xs text-gold-500"></i> Home</a></li>
+                        <li><a href="gallery.html" class="text-gold-500 font-semibold flex items-center gap-2"><i class="fa-solid fa-angle-right text-xs text-gold-500"></i> Gallery</a></li>
+                        <li><a href="service.html" class="hover:text-gold-500 transition-colors flex items-center gap-2"><i class="fa-solid fa-angle-right text-xs text-gold-500"></i> Service</a></li>
+                        <li><a href="contact.html" class="hover:text-gold-500 transition-colors flex items-center gap-2"><i class="fa-solid fa-angle-right text-xs text-gold-500"></i> Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: 7 Gallery Categories Direct Jump -->
+                <div class="lg:col-span-3 space-y-3">
+                    <h4 class="font-display font-bold text-sm uppercase tracking-wider text-white">Gallery Categories</h4>
+                    <ul class="space-y-2 text-xs sm:text-sm text-slate-400">
+                        <li><button onclick="selectCategoryAndScroll('aluminium')" class="hover:text-gold-500 transition-colors text-left">1. Aluminium Door & Sliding</button></li>
+                        <li><button onclick="selectCategoryAndScroll('domal')" class="hover:text-gold-500 transition-colors text-left">2. Domal Grey & Wooden</button></li>
+                        <li><button onclick="selectCategoryAndScroll('steel')" class="hover:text-gold-500 transition-colors text-left">3. Steel Railing & Gates</button></li>
+                        <li><button onclick="selectCategoryAndScroll('glass')" class="hover:text-gold-500 transition-colors text-left">4. Glass Railing & Tuffan</button></li>
+                        <li><button onclick="selectCategoryAndScroll('acp-almira')" class="hover:text-gold-500 transition-colors text-left">5 & 6. ACP Almira & Kitchen</button></li>
+                        <li><button onclick="selectCategoryAndScroll('false-ceiling')" class="hover:text-gold-500 transition-colors text-left">7. False Ceiling & Wall Panel</button></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Google Map Card & Direct Contact -->
+                <div class="lg:col-span-3 space-y-3">
+                    <h4 class="font-display font-bold text-sm uppercase tracking-wider text-white">Workshop & Google Maps</h4>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Neem+Ka+Thana+Sikar+Rajasthan+332713" target="_blank" rel="noopener noreferrer"
+                       class="block group relative rounded-2xl overflow-hidden border border-white/15 bg-steel-900 p-4 hover:border-gold-500/60 transition-all">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold text-gold-500">
+                                <i class="fa-solid fa-map-location-dot"></i> Google Maps
+                            </span>
+                            <span class="text-[11px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-semibold">9 AM – 6 PM</span>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            332713, Neem Ka Thana, Sikar, Rajasthan
+                        </p>
+                        <div class="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between text-xs font-bold text-white group-hover:text-gold-500 transition-colors">
+                            <span>Get Directions</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </div>
+                    </a>
+                    <div class="text-xs text-slate-400 pt-1 flex items-center gap-2">
+                        <i class="fa-solid fa-phone-volume text-gold-500"></i>
+                        <a href="tel:+919799172688" class="hover:text-white font-semibold">+91 97991 72688 (Vinod Kumawat)</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright Row -->
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+                <p>© <span id="year"></span> Swastik Fabrication. Proprietor: Vinod Kumawat. All Rights Reserved.</p>
+                <p>332713, Neem Ka Thana, Sikar, Rajasthan</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== FLOATING WHATSAPP ACTION BUTTON (DESKTOP & TABLET) ==================== -->
+    <button onclick="openWhatsAppGeneral()" aria-label="Chat on WhatsApp" class="hidden md:flex fixed bottom-6 right-6 z-40 items-center gap-2.5 px-4 py-3.5 rounded-full bg-brand-whatsapp hover:bg-brand-whatsappDark text-obsidian font-extrabold text-sm shadow-2xl shadow-emerald-500/30 animate-float transition-all">
+        <i class="fa-brands fa-whatsapp text-2xl"></i>
+        <span>Chat with Vinod</span>
+    </button>
+
+    <!-- ==================== JAVASCRIPT CATALOG ENGINE & CAROUSEL LOGIC ==================== -->
+    <script>
+        const WHATSAPP_NUMBER = "919799172688";
+
+        /**
+         * Opens WhatsApp with pre-filled design code, title & specification
+         */
+        function inquireWhatsApp(title, code, spec) {
+            const msg = `Namaste *Vinod Kumawat* Ji (*Swastik Fabrication*)! 👋\n\nI liked this design from your Website Gallery:\n• *Design:* ${title}\n• *Code:* ${code}\n• *Specification:* ${spec}\n\nPlease share the rate per sq.ft. and availability.`;
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+        }
+
+        function openWhatsAppGeneral() {
+            const msg = `Namaste *Vinod Kumawat* Ji (*Swastik Fabrication*)! 👋\nI am browsing your Website Gallery and would like a quotation for fabrication work.`;
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+        }
+
+        // ==================== 1. HERO CAROUSEL LOGIC ====================
+        const slides = document.querySelectorAll(".carousel-slide");
+        const dots = document.querySelectorAll(".carousel-dot");
+        const slideCounter = document.getElementById("slide-counter");
+        let currentSlide = 0;
+        let slideInterval;
+
+        function showSlide(index) {
+            currentSlide = (index + slides.length) % slides.length;
+            slides.forEach((slide, i) => {
+                if (i === currentSlide) {
+                    slide.classList.remove("opacity-0", "pointer-events-none", "z-0");
+                    slide.classList.add("opacity-100", "z-10");
+                } else {
+                    slide.classList.remove("opacity-100", "z-10");
+                    slide.classList.add("opacity-0", "pointer-events-none", "z-0");
+                }
+            });
+
+            dots.forEach((dot, i) => {
+                if (i === currentSlide) {
+                    dot.classList.remove("w-2.5", "bg-white/30");
+                    dot.classList.add("w-8", "bg-gold-500");
+                } else {
+                    dot.classList.remove("w-8", "bg-gold-500");
+                    dot.classList.add("w-2.5", "bg-white/30");
+                }
+            });
+
+            if (slideCounter) slideCounter.textContent = `0${currentSlide + 1}`;
+        }
+
+        function startCarouselTimer() {
+            clearInterval(slideInterval);
+            slideInterval = setInterval(() => showSlide(currentSlide + 1), 6000);
+        }
+
+        document.getElementById("prev-slide")?.addEventListener("click", () => {
+            showSlide(currentSlide - 1);
+            startCarouselTimer();
+        });
+        document.getElementById("next-slide")?.addEventListener("click", () => {
+            showSlide(currentSlide + 1);
+            startCarouselTimer();
+        });
+        dots.forEach(dot => {
+            dot.addEventListener("click", () => {
+                showSlide(parseInt(dot.dataset.slide, 10));
+                startCarouselTimer();
+            });
+        });
+
+        // Mobile Touch Swipe for Hero Carousel
+        const heroCarouselEl = document.getElementById("hero-carousel");
+        let touchStartX = 0;
+        heroCarouselEl.addEventListener("touchstart", (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+        heroCarouselEl.addEventListener("touchend", (e) => {
+            const touchEndX = e.changedTouches[0].screenX;
+            if (touchStartX - touchEndX > 45) {
+                showSlide(currentSlide + 1);
+                startCarouselTimer();
+            } else if (touchEndX - touchStartX > 45) {
+                showSlide(currentSlide - 1);
+                startCarouselTimer();
+            }
+        }, { passive: true });
+
+        startCarouselTimer();
+
+        // ==================== 2. 7 CATEGORIES & SUBCATEGORIES DATA SCHEMA ====================
+        const CATEGORIES = [
+            {
+                id: "aluminium",
+                num: "1",
+                name: "Aluminium Door & Sliding",
+                icon: "fa-window-maximize",
+                subcategories: [
+                    { id: "door", num: "1.1", name: "Door" },
+                    { id: "windows", num: "1.2", name: "Windows" },
+                    { id: "partition", num: "1.3", name: "Partition" }
+                ]
+            },
+            {
+                id: "domal",
+                num: "2",
+                name: "Domal",
+                icon: "fa-border-all",
+                subcategories: [
+                    { id: "domal-grey", num: "2.1", name: "Domal Grey" },
+                    { id: "domal-wooden", num: "2.2", name: "Domal Wooden" }
+                ]
+            },
+            {
+                id: "steel",
+                num: "3",
+                name: "Steel",
+                icon: "fa-shield-halved",
+                subcategories: [
+                    { id: "steel-railing", num: "3.1", name: "Steel Railing" },
+                    { id: "steel-gate", num: "3.2", name: "Steel Gate" },
+                    { id: "steel-glass-railing", num: "3.3", name: "Glass Railing" }
+                ]
+            },
+            {
+                id: "glass",
+                num: "4",
+                name: "Glass",
+                icon: "fa-clone",
+                subcategories: [
+                    { id: "glass-railing", num: "4.1", name: "Glass Railing" },
+                    { id: "tuffan-partition", num: "4.2", name: "Tuffan Partition" },
+                    { id: "tuffan-gate", num: "4.3", name: "Tuffan Gate" }
+                ]
+            },
+            {
+                id: "acp-almira",
+                num: "5",
+                name: "ACP Almira",
+                icon: "fa-door-closed",
+                subcategories: []
+            },
+            {
+                id: "acp-kitchen",
+                num: "6",
+                name: "ACP Kitchen Cabinet",
+                icon: "fa-kitchen-set",
+                subcategories: []
+            },
+            {
+                id: "false-ceiling",
+                num: "7",
+                name: "False Ceiling & Wall Panel",
+                icon: "fa-layer-group",
+                subcategories: []
+            }
+        ];
+
+        // ==================== 3. 28 RICH GALLERY ITEMS COVERING EVERY CATEGORY & SUBCATEGORY ====================
+        const GALLERY_ITEMS = [
+            // 1.1 Aluminium Door & Sliding -> Door
+            {
+                code: "SF-ALM-101",
+                catId: "aluminium",
+                subId: "door",
+                catLabel: "1.1 Aluminium Door",
+                title: "Heavy Powder-Coated Aluminium Casement Door",
+                spec: "Jindal heavy section door with frosted toughened glass, hydraulic door closer & SS mortise lock.",
+                img: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/800x600/161B24/D4AF37?text=1.1+Aluminium+Casement+Door"
+            },
+            {
+                code: "SF-ALM-102",
+                catId: "aluminium",
+                subId: "door",
+                catLabel: "1.1 Aluminium Door",
+                title: "Waterproof Bathroom & Balcony Aluminium Louver Door",
+                spec: "Rust-proof anodized aluminium frame with ACP bottom panel & ventilation louvers.",
+                img: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/800x600/161B24/D4AF37?text=1.1+Aluminium+Bathroom+Door"
+            },
+            // 1.2 Aluminium Door & Sliding -> Windows
+            {
+                code: "SF-ALM-103",
+                catId: "aluminium",
+                subId: "windows",
+                catLabel: "1.2 Aluminium Windows",
+                title: "3-Track Aluminium Sliding Window with Mosquito Net",
+                spec: "Smooth bearing rollers, 5mm reflective glass & SS 304 mosquito mesh track.",
+                img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/800x600/161B24/D4AF37?text=1.2+3-Track+Sliding+Window"
+            },
+            {
+                code: "SF-ALM-104",
+                catId: "aluminium",
+                subId: "windows",
+                catLabel: "1.2 Aluminium Windows",
+                title: "2-Track Soundproof Living Room Sliding Window",
+                spec: "Ivory powder-coated Jindal aluminium profile with dual-lock handles & clear glass.",
+                img: "https://images.unsplash.com/photo-1600573472550-8090b5e0745e?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/800x600/161B24/D4AF37?text=1.2+2-Track+Aluminium+Window"
+            },
+            // 1.3 Aluminium Door & Sliding -> Partition
+            {
+                code: "SF-ALM-105",
+                catId: "aluminium",
+                subId: "partition",
+                catLabel: "1.3 Aluminium Partition",
+                title: "Slimline Black Aluminium Office Cabin Partition",
+                spec: "Grid-style architectural black matte aluminium framing with 8mm acoustic clear glass.",
+                img: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/800x600/161B24/D4AF37?text=1.3+Aluminium+Office+Partition"
+            },
+            {
+                code: "SF-ALM-106",
+                catId: "aluminium",
+                subId: "partition",
+                catLabel: "1.3 Aluminium Partition",
+                title: "Commercial Showroom Aluminium & ACP Half Partition",
+                spec: "Combination of lower wooden ACP board and upper clear glass in natural anodized frame.",
+                img: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/800x600/161B24/D4AF37?text=1.3+Showroom+Aluminium+Partition"
+            },
+
+            // 2.1 Domal -> Domal Grey
+            {
+                code: "SF-DML-201",
+                catId: "domal",
+                subId: "domal-grey",
+                catLabel: "2.1 Domal Grey",
+                title: "Charcoal Grey Domal 27mm Heavy Sliding Window",
+                spec: "European EPDM gasket sealing, multi-point locking & DGU soundproof glass compatibility.",
+                img: "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/800x600/161B24/3B82F6?text=2.1+Domal+Grey+Sliding+Window"
+            },
+            {
+                code: "SF-DML-202",
+                catId: "domal",
+                subId: "domal-grey",
+                catLabel: "2.1 Domal Grey",
+                title: "Domal Anodized Grey Villa Balcony Sliding Door",
+                spec: "Heavy-duty tandem rollers supporting up to 120kg per shutter with zero air infiltration.",
+                img: "https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/800x600/161B24/3B82F6?text=2.1+Domal+Grey+Balcony+Door"
+            },
+            // 2.2 Domal -> Domal Wooden
+            {
+                code: "SF-DML-203",
+                catId: "domal",
+                subId: "domal-wooden",
+                catLabel: "2.2 Domal Wooden",
+                title: "Teak Wood-Grain Finish Domal Sliding Window",
+                spec: "Sublimation wood-finish aluminium profile giving natural timber warmth with zero maintenance.",
+                img: "https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/800x600/161B24/D4AF37?text=2.2+Domal+Wooden+Window"
+            },
+            {
+                code: "SF-DML-204",
+                catId: "domal",
+                subId: "domal-wooden",
+                catLabel: "2.2 Domal Wooden",
+                title: "Walnut Wooden Domal Casement & Fixed Glass Bay",
+                spec: "Termite-proof wooden textured Domal section with tinted heat-reflective glass.",
+                img: "https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/800x600/161B24/D4AF37?text=2.2+Domal+Wooden+Bay+Window"
+            },
+
+            // 3.1 Steel -> Steel Railing
+            {
+                code: "SF-STL-301",
+                catId: "steel",
+                subId: "steel-railing",
+                catLabel: "3.1 Steel Railing",
+                title: "SS 304 Mirror-Finish Horizontal Pipe Staircase Railing",
+                spec: "16-gauge Jindal 304 grade stainless steel with seamless argon TIG welding & buff polish.",
+                img: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/800x600/161B24/E2E8F0?text=3.1+SS+304+Steel+Railing"
+            },
+            {
+                code: "SF-STL-302",
+                catId: "steel",
+                subId: "steel-railing",
+                catLabel: "3.1 Steel Railing",
+                title: "Modern Vertical Baluster Stainless Steel Balcony Railing",
+                spec: "Rust-free exterior grade 304 SS square & round pipe railing for duplex balconies.",
+                img: "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/800x600/161B24/E2E8F0?text=3.1+Balcony+Steel+Railing"
+            },
+            // 3.2 Steel -> Steel Gate
+            {
+                code: "SF-STL-303",
+                catId: "steel",
+                subId: "steel-gate",
+                catLabel: "3.2 Steel Gate",
+                title: "CNC Laser-Cut Designer Main Entrance Gate",
+                spec: "Heavy gauge MS & SS combination main gate with geometric CNC panel & PU matte paint.",
+                img: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/800x600/161B24/E2E8F0?text=3.2+CNC+Steel+Main+Gate"
+            },
+            {
+                code: "SF-STL-304",
+                catId: "steel",
+                subId: "steel-gate",
+                catLabel: "3.2 Steel Gate",
+                title: "SS 304 Luxury Gold & Silver Double Swing Gate",
+                spec: "Full stainless steel 304 main gate with PVD gold accents & heavy-duty ball-bearing hinges.",
+                img: "https://images.unsplash.com/photo-1558036117-15d82a90b9b1?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/800x600/161B24/E2E8F0?text=3.2+SS+304+Swing+Gate"
+            },
+            // 3.3 Steel -> Glass Railing
+            {
+                code: "SF-STL-305",
+                catId: "steel",
+                subId: "steel-glass-railing",
+                catLabel: "3.3 Steel & Glass Railing",
+                title: "SS 304 Baluster with 12mm Toughened Glass Railing",
+                spec: "Brushed steel pillars with SS glass brackets & 12mm clear toughened safety glass.",
+                img: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/800x600/161B24/E2E8F0?text=3.3+Steel+%26+Glass+Railing"
+            },
+            {
+                code: "SF-STL-306",
+                catId: "steel",
+                subId: "steel-glass-railing",
+                catLabel: "3.3 Steel & Glass Railing",
+                title: "Top-Mounted SS Handrail & Tinted Glass Staircase",
+                spec: "Modern indoor duplex staircase featuring steel top rail and bronze-tinted toughened glass.",
+                img: "https://images.unsplash.com/photo-1600585153490-76fb20a32601?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/800x600/161B24/E2E8F0?text=3.3+Steel+Handrail+Glass+Stair"
+            },
+
+            // 4.1 Glass -> Glass Railing
+            {
+                code: "SF-GLS-401",
+                catId: "glass",
+                subId: "glass-railing",
+                catLabel: "4.1 Glass Railing",
+                title: "Frameless Aluminium Spigot 12mm Glass Balcony Railing",
+                spec: "Unobstructed panoramic view with heavy-duty floor spigots and 12mm Saint-Gobain toughened glass.",
+                img: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/800x600/161B24/38BDF8?text=4.1+Frameless+Glass+Railing"
+            },
+            {
+                code: "SF-GLS-402",
+                catId: "glass",
+                subId: "glass-railing",
+                catLabel: "4.1 Glass Railing",
+                title: "Concealed U-Channel Profile Toughened Glass Railing",
+                spec: "Continuous base channel system with sleek top capping for luxury terraces & villas.",
+                img: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/800x600/161B24/38BDF8?text=4.1+U-Channel+Glass+Railing"
+            },
+            // 4.2 Glass -> Tuffan Partition
+            {
+                code: "SF-GLS-403",
+                catId: "glass",
+                subId: "tuffan-partition",
+                catLabel: "4.2 Tuffan Partition",
+                title: "12mm Frameless Tuffan Glass Office & Conference Partition",
+                spec: "Crystal-clear toughened safety glass with SS patch fittings & frosted privacy strip.",
+                img: "https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/800x600/161B24/38BDF8?text=4.2+Tuffan+Glass+Partition"
+            },
+            {
+                code: "SF-GLS-404",
+                catId: "glass",
+                subId: "tuffan-partition",
+                catLabel: "4.2 Tuffan Partition",
+                title: "Bathroom Shower Enclosure Tuffan Glass Partition",
+                spec: "10mm clear toughened glass wet-dry shower partition with rust-proof SS 304 wall clamps.",
+                img: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/800x600/161B24/38BDF8?text=4.2+Bathroom+Tuffan+Partition"
+            },
+            // 4.3 Glass -> Tuffan Gate
+            {
+                code: "SF-GLS-405",
+                catId: "glass",
+                subId: "tuffan-gate",
+                catLabel: "4.3 Tuffan Gate",
+                title: "Showroom 12mm Tuffan Glass Door with Floor Spring",
+                spec: "Heavy-duty Ozone floor spring, SS 304 H-type pull handle & patch lock for shops & offices.",
+                img: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/800x600/161B24/38BDF8?text=4.3+Tuffan+Glass+Entrance+Gate"
+            },
+            {
+                code: "SF-GLS-406",
+                catId: "glass",
+                subId: "tuffan-gate",
+                catLabel: "4.3 Tuffan Gate",
+                title: "Sliding Sensor / Track Tuffan Glass Entrance Gate",
+                spec: "Smooth overhead SS sliding track system with 12mm toughened glass shutter.",
+                img: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/800x600/161B24/38BDF8?text=4.3+Sliding+Tuffan+Gate"
+            },
+
+            // 5. ACP Almira
+            {
+                code: "SF-ACP-501",
+                catId: "acp-almira",
+                subId: null,
+                catLabel: "5. ACP Almira",
+                title: "Full-Height Wooden Texture ACP Sliding Wardrobe",
+                spec: "100% termite-proof & waterproof aluminium structure with scratch-resistant wooden ACP panels.",
+                img: "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/800x600/161B24/34D399?text=5.+ACP+Sliding+Almira"
+            },
+            {
+                code: "SF-ACP-502",
+                catId: "acp-almira",
+                subId: null,
+                catLabel: "5. ACP Almira",
+                title: "Modern Dual-Tone Glossy ACP Bedroom Almirah",
+                spec: "Custom internal shelving, locker drawer & soft-close hinges built in heavy aluminium sections.",
+                img: "https://images.unsplash.com/photo-1558997519-83ea9252edf8?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/800x600/161B24/34D399?text=5.+Dual-Tone+ACP+Almira"
+            },
+
+            // 6. ACP Kitchen Cabinet
+            {
+                code: "SF-KIT-601",
+                catId: "acp-kitchen",
+                subId: null,
+                catLabel: "6. ACP Kitchen Cabinet",
+                title: "L-Shape Waterproof Aluminium & ACP Modular Kitchen",
+                spec: "Lifetime moisture-proof & fire-retardant ACP cabinets with SS 304 tandem baskets.",
+                img: "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/800x600/161B24/F59E0B?text=6.+ACP+Modular+Kitchen+Cabinet"
+            },
+            {
+                code: "SF-KIT-602",
+                catId: "acp-kitchen",
+                subId: null,
+                catLabel: "6. ACP Kitchen Cabinet",
+                title: "High-Gloss Champagne & Charcoal ACP Kitchen Shutters",
+                spec: "G-profile handleless aluminium shutters with hydraulic lift-up overhead cabinets.",
+                img: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/800x600/161B24/F59E0B?text=6.+G-Profile+ACP+Kitchen"
+            },
+
+            // 7. False Ceiling & Wall Panel
+            {
+                code: "SF-CLG-701",
+                catId: "false-ceiling",
+                subId: null,
+                catLabel: "7. False Ceiling & Wall Panel",
+                title: "Architectural Aluminium Baffle & Cove False Ceiling",
+                spec: "Modern linear metal & gypsum grid false ceiling with warm LED profile strip lighting.",
+                img: "https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/800x600/161B24/A855F7?text=7.+False+Ceiling+Design"
+            },
+            {
+                code: "SF-CLG-702",
+                catId: "false-ceiling",
+                subId: null,
+                catLabel: "7. False Ceiling & Wall Panel",
+                title: "Fluted WPC & ACP Designer Living Room Wall Panel",
+                spec: "Waterproof fluted wood-finish louvers & metallic ACP accent panels for TV units & lobbies.",
+                img: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/800x600/161B24/A855F7?text=7.+Designer+Wall+Panel"
+            }
+        ];
+
+        // ==================== 4. FILTER STATE & RENDERING ENGINE ====================
+        let state = {
+            catId: "all",
+            subId: null,
+            search: "",
+            expandedCats: new Set(["aluminium", "domal", "steel", "glass"])
+        };
+
+        let currentFilteredItems = [...GALLERY_ITEMS];
+        let activeLightboxIndex = 0;
+
+        function getCategoryCount(catId) {
+            return GALLERY_ITEMS.filter(item => item.catId === catId).length;
+        }
+
+        function getSubcategoryCount(subId) {
+            return GALLERY_ITEMS.filter(item => item.subId === subId).length;
+        }
+
+        /**
+         * Renders both Desktop Sidebar Tree & Mobile Drawer Category Tree
+         */
+        function renderCategoryMenus() {
+            const trees = [
+                document.getElementById("desktop-category-tree"),
+                document.getElementById("mobile-category-tree")
+            ];
+
+            trees.forEach((container, treeIdx) => {
+                if (!container) return;
+                const isMobile = treeIdx === 1;
+
+                let html = `
+                    <button onclick="selectFilter('all', null); ${isMobile ? 'toggleMobileSidebar(false);' : ''}"
+                            class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all ${state.catId === 'all' ? 'bg-gold-500 text-obsidian shadow-md shadow-amber-500/20' : 'text-slate-300 hover:bg-white/5'}">
+                        <span class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-grid-2 w-4 text-center"></i>
+                            <span>All Designs</span>
+                        </span>
+                        <span class="px-2 py-0.5 rounded-md text-[10px] font-mono ${state.catId === 'all' ? 'bg-obsidian/20 text-obsidian' : 'bg-white/10 text-slate-400'}">
+                            ${GALLERY_ITEMS.length}
+                        </span>
+                    </button>
+                `;
+
+                CATEGORIES.forEach(cat => {
+                    const isCatActive = state.catId === cat.id && !state.subId;
+                    const isCatParentOfActive = state.catId === cat.id;
+                    const isExpanded = state.expandedCats.has(cat.id);
+                    const hasSubs = cat.subcategories.length > 0;
+                    const count = getCategoryCount(cat.id);
+
+                    html += `
+                        <div class="rounded-xl overflow-hidden ${isCatParentOfActive ? 'bg-white/[0.03] border border-gold-500/25' : ''}">
+                            <div class="flex items-center">
+                                <button onclick="selectFilter('${cat.id}', null); ${!hasSubs && isMobile ? 'toggleMobileSidebar(false);' : ''}"
+                                        class="flex-1 flex items-center justify-between px-3.5 py-2.5 text-left text-xs transition-all ${isCatActive ? 'bg-gold-500 text-obsidian font-extrabold' : isCatParentOfActive ? 'text-gold-500 font-bold' : 'text-slate-200 hover:bg-white/5 font-semibold'}">
+                                    <span class="flex items-center gap-2.5 pr-2">
+                                        <span class="font-mono text-[11px] ${isCatActive ? 'text-obsidian/80' : 'text-gold-500'}">${cat.num}.</span>
+                                        <span class="leading-snug">${cat.name}</span>
+                                    </span>
+                                    <span class="px-1.5 py-0.5 rounded text-[10px] font-mono ${isCatActive ? 'bg-obsidian/20 text-obsidian' : 'bg-white/5 text-slate-400'}">
+                                        ${count}
+                                    </span>
+                                </button>
+                                ${hasSubs ? `
+                                    <button onclick="toggleAccordion('${cat.id}')" aria-label="Expand ${cat.name}"
+                                            class="px-3 py-2.5 text-xs ${isCatActive ? 'bg-gold-500 text-obsidian' : 'text-slate-400 hover:text-gold-500'} transition">
+                                        <i class="fa-solid fa-chevron-down text-[10px] transition-transform duration-300 ${isExpanded ? 'rotate-180' : ''}"></i>
+                                    </button>
+                                ` : ''}
+                            </div>
+                    `;
+
+                    if (hasSubs) {
+                        html += `<div class="subcat-panel ${isExpanded ? 'open' : ''} pl-4 pr-2 pb-2 space-y-1">`;
+                        cat.subcategories.forEach(sub => {
+                            const isSubActive = state.subId === sub.id;
+                            const subCount = getSubcategoryCount(sub.id);
+                            html += `
+                                <button onclick="selectFilter('${cat.id}', '${sub.id}'); ${isMobile ? 'toggleMobileSidebar(false);' : ''}"
+                                        class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs transition-all ${isSubActive ? 'bg-gold-500 text-obsidian font-extrabold shadow-sm' : 'text-slate-400 hover:text-white hover:bg-white/5 font-medium'}">
+                                    <span class="flex items-center gap-2">
+                                        <span class="font-mono text-[10px] ${isSubActive ? 'text-obsidian/80' : 'text-slate-500'}">${sub.num}</span>
+                                        <span>${sub.name}</span>
+                                    </span>
+                                    <span class="text-[10px] font-mono ${isSubActive ? 'text-obsidian/80' : 'text-slate-500'}">${subCount}</span>
+                                </button>
+                            `;
+                        });
+                        html += `</div>`;
+                    }
+
+                    html += `</div>`;
+                });
+
+                container.innerHTML = html;
+            });
+
+            renderMobileQuickPills();
+        }
+
+        /**
+         * Renders horizontal mobile quick-filter pills below the top search bar
+         */
+        function renderMobileQuickPills() {
+            const pillsContainer = document.getElementById("mobile-quick-pills");
+            if (!pillsContainer) return;
+
+            let html = `
+                <button onclick="selectFilter('all', null)"
+                        class="shrink-0 px-3 py-1.5 rounded-lg text-[11px] font-bold transition ${state.catId === 'all' ? 'bg-gold-500 text-obsidian' : 'bg-steel-900 text-slate-300 border border-white/10'}">
+                    All (${GALLERY_ITEMS.length})
+                </button>
+            `;
+
+            CATEGORIES.forEach(cat => {
+                const active = state.catId === cat.id;
+                html += `
+                    <button onclick="selectFilter('${cat.id}', null)"
+                            class="shrink-0 px-3 py-1.5 rounded-lg text-[11px] font-semibold transition ${active ? 'bg-gold-500 text-obsidian font-bold' : 'bg-steel-900 text-slate-300 border border-white/10'}">
+                        ${cat.num}. ${cat.name}
+                    </button>
+                `;
+            });
+
+            pillsContainer.innerHTML = html;
+        }
+
+        function toggleAccordion(catId) {
+            if (state.expandedCats.has(catId)) {
+                state.expandedCats.delete(catId);
+            } else {
+                state.expandedCats.add(catId);
+            }
+            renderCategoryMenus();
+        }
+
+        function selectFilter(catId, subId) {
+            state.catId = catId;
+            state.subId = subId;
+            if (catId !== "all") {
+                state.expandedCats.add(catId);
+            }
+            renderCategoryMenus();
+            renderGalleryGrid();
+        }
+
+        function selectCategoryAndScroll(catId) {
+            selectFilter(catId, null);
+            document.getElementById("catalog-workspace")?.scrollIntoView({ behavior: "smooth" });
+        }
+
+        function resetAllFilters() {
+            state.catId = "all";
+            state.subId = null;
+            state.search = "";
+            document.getElementById("desktop-find-input").value = "";
+            document.getElementById("mobile-find-input").value = "";
+            document.getElementById("desktop-clear-search").classList.add("hidden");
+            document.getElementById("mobile-clear-search").classList.add("hidden");
+            renderCategoryMenus();
+            renderGalleryGrid();
+        }
+
+        function clearSearch() {
+            state.search = "";
+            document.getElementById("desktop-find-input").value = "";
+            document.getElementById("mobile-find-input").value = "";
+            document.getElementById("desktop-clear-search").classList.add("hidden");
+            document.getElementById("mobile-clear-search").classList.add("hidden");
+            renderGalleryGrid();
+        }
+
+        /**
+         * Filters and renders the Gallery Cards Grid + Active Subcategory Chips
+         */
+        function renderGalleryGrid() {
+            const query = state.search.toLowerCase().trim();
+
+            currentFilteredItems = GALLERY_ITEMS.filter(item => {
+                const matchesCat = state.catId === "all" || item.catId === state.catId;
+                const matchesSub = !state.subId || item.subId === state.subId;
+                const matchesSearch = !query ||
+                    item.title.toLowerCase().includes(query) ||
+                    item.catLabel.toLowerCase().includes(query) ||
+                    item.spec.toLowerCase().includes(query) ||
+                    item.code.toLowerCase().includes(query);
+                return matchesCat && matchesSub && matchesSearch;
+            });
+
+            // Update Breadcrumb & Section Heading
+            const breadcrumbEl = document.getElementById("active-breadcrumb");
+            const headingEl = document.getElementById("active-section-heading");
+            const subcatBar = document.getElementById("active-subcat-bar");
+            const resetPill = document.getElementById("reset-filter-pill");
+
+            if (state.catId === "all" && !query) {
+                breadcrumbEl.textContent = "All Categories (7)";
+                headingEl.textContent = "Complete Fabrication Gallery";
+                subcatBar.classList.add("hidden");
+                subcatBar.classList.remove("flex");
+                resetPill.classList.add("hidden");
+            } else {
+                resetPill.classList.remove("hidden");
+                const activeCatObj = CATEGORIES.find(c => c.id === state.catId);
+
+                if (activeCatObj) {
+                    const activeSubObj = activeCatObj.subcategories.find(s => s.id === state.subId);
+                    breadcrumbEl.textContent = activeSubObj
+                        ? `${activeCatObj.num}. ${activeCatObj.name} / ${activeSubObj.num} ${activeSubObj.name}`
+                        : `${activeCatObj.num}. ${activeCatObj.name}`;
+                    headingEl.textContent = activeSubObj
+                        ? `${activeSubObj.num} ${activeSubObj.name} Designs`
+                        : `${activeCatObj.num}. ${activeCatObj.name} Collection`;
+
+                    // Render Subcategory Quick Chips if parent category has subcategories
+                    if (activeCatObj.subcategories.length > 0) {
+                        subcatBar.classList.remove("hidden");
+                        subcatBar.classList.add("flex");
+                        subcatBar.innerHTML = `
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1">Subcategories:</span>
+                            <button onclick="selectFilter('${activeCatObj.id}', null)"
+                                    class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${!state.subId ? 'bg-gold-500 text-obsidian' : 'bg-steel-900 text-slate-300 border border-white/10 hover:border-gold-500/50'}">
+                                All ${activeCatObj.name} (${getCategoryCount(activeCatObj.id)})
+                            </button>
+                            ${activeCatObj.subcategories.map(sub => `
+                                <button onclick="selectFilter('${activeCatObj.id}', '${sub.id}')"
+                                        class="px-3 py-1.5 rounded-xl text-xs font-semibold transition ${state.subId === sub.id ? 'bg-gold-500 text-obsidian font-bold' : 'bg-steel-900 text-slate-300 border border-white/10 hover:border-gold-500/50'}">
+                                    ${sub.num} ${sub.name} (${getSubcategoryCount(sub.id)})
+                                </button>
+                            `).join("")}
+                        `;
+                    } else {
+                        subcatBar.classList.add("hidden");
+                        subcatBar.classList.remove("flex");
+                    }
+                } else {
+                    breadcrumbEl.textContent = `Search Results for "${state.search}"`;
+                    headingEl.textContent = `Search: "${state.search}"`;
+                    subcatBar.classList.add("hidden");
+                    subcatBar.classList.remove("flex");
+                }
+            }
+
+            // Update Counts
+            document.getElementById("visible-count").textContent = currentFilteredItems.length;
+            const sidebarBadge = document.getElementById("sidebar-match-badge");
+            if (sidebarBadge) sidebarBadge.textContent = `${currentFilteredItems.length} Items`;
+
+            // Render Cards or Empty State
+            const gridEl = document.getElementById("gallery-grid");
+            const emptyEl = document.getElementById("empty-state");
+
+            if (currentFilteredItems.length === 0) {
+                gridEl.innerHTML = "";
+                emptyEl.classList.remove("hidden");
+                document.getElementById("empty-search-term").textContent = state.search || "selected filter";
+                return;
+            }
+
+            emptyEl.classList.add("hidden");
+            gridEl.innerHTML = currentFilteredItems.map((item, idx) => `
+                <article class="catalog-card-anim group steel-glass rounded-2xl overflow-hidden flex flex-col justify-between shadow-lg hover:border-gold-500/45 hover:shadow-amber-500/10 transition-all duration-300" style="animation-delay: ${Math.min(idx * 35, 300)}ms">
+                    <div>
+                        <div class="relative aspect-[4/3] overflow-hidden bg-steel-900 cursor-pointer" onclick="openLightbox(${idx})">
+                            <img src="${item.img}"
+                                 onerror="this.src='${item.fallback}'"
+                                 alt="${item.title}"
+                                 loading="lazy"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-transparent to-transparent"></div>
+
+                            <!-- Category Tag -->
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-obsidian/85 backdrop-blur-md border border-white/10 text-[11px] font-bold text-gold-500">
+                                ${item.catLabel}
+                            </span>
+
+                            <!-- Design Code Pill -->
+                            <span class="absolute top-3 right-3 px-2 py-0.5 rounded bg-black/70 text-[10px] font-mono text-slate-300 border border-white/10">
+                                ${item.code}
+                            </span>
+
+                            <!-- Full-Screen Zoom Icon -->
+                            <button aria-label="View Full Screen" class="absolute bottom-3 right-3 w-9 h-9 rounded-full bg-white/15 backdrop-blur-md text-white hover:bg-gold-500 hover:text-obsidian flex items-center justify-center transition">
+                                <i class="fa-solid fa-expand text-xs"></i>
+                            </button>
+                        </div>
+
+                        <div class="p-4 sm:p-5">
+                            <h3 class="font-serif font-bold text-base sm:text-lg text-white group-hover:text-gold-500 transition-colors leading-snug">
+                                ${item.title}
+                            </h3>
+                            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed line-clamp-2">
+                                ${item.spec}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-1 flex items-center gap-2">
+                        <button onclick="inquireWhatsApp('${item.title.replace(/'/g, "\\'")}', '${item.code}', '${item.spec.replace(/'/g, "\\'")}')"
+                                class="flex-1 py-2.5 px-3.5 rounded-xl bg-brand-whatsapp hover:bg-brand-whatsappDark text-obsidian font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-md active:scale-95 transition">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                            <span>WhatsApp Query</span>
+                        </button>
+                        <button onclick="openLightbox(${idx})"
+                                class="py-2.5 px-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-xs font-semibold transition">
+                            Zoom
+                        </button>
+                    </div>
+                </article>
+            `).join("");
+        }
+
+        // Sync Desktop & Mobile Search Inputs
+        function handleSearchInput(val, source) {
+            state.search = val;
+            if (source === "desktop") {
+                document.getElementById("mobile-find-input").value = val;
+            } else {
+                document.getElementById("desktop-find-input").value = val;
+            }
+
+            const hasText = val.trim().length > 0;
+            document.getElementById("desktop-clear-search").classList.toggle("hidden", !hasText);
+            document.getElementById("mobile-clear-search").classList.toggle("hidden", !hasText);
+            renderGalleryGrid();
+        }
+
+        document.getElementById("desktop-find-input").addEventListener("input", (e) => handleSearchInput(e.target.value, "desktop"));
+        document.getElementById("mobile-find-input").addEventListener("input", (e) => handleSearchInput(e.target.value, "mobile"));
+
+        // Mobile Sidebar Drawer Open/Close
+        function toggleMobileSidebar(open) {
+            const overlay = document.getElementById("mobile-sidebar-overlay");
+            if (open) {
+                overlay.classList.remove("hidden");
+                document.body.style.overflow = "hidden";
+            } else {
+                overlay.classList.add("hidden");
+                document.body.style.overflow = "";
+            }
+        }
+
+        // ==================== 5. LIGHTBOX MODAL LOGIC ====================
+        const lightboxModal = document.getElementById("lightbox-modal");
+
+        function openLightbox(index) {
+            activeLightboxIndex = index;
+            updateLightboxContent();
+            lightboxModal.classList.remove("hidden");
+            lightboxModal.classList.add("flex");
+            document.body.style.overflow = "hidden";
+        }
+
+        function updateLightboxContent() {
+            const item = currentFilteredItems[activeLightboxIndex];
+            if (!item) return;
+            const imgEl = document.getElementById("lb-img");
+            imgEl.src = item.img;
+            imgEl.onerror = function() { this.src = item.fallback; };
+
+            document.getElementById("lb-code").textContent = item.code;
+            document.getElementById("lb-cat").textContent = item.catLabel;
+            document.getElementById("lb-title").textContent = item.title;
+            document.getElementById("lb-desc").textContent = item.spec;
+            document.getElementById("lb-wa-btn").onclick = () => inquireWhatsApp(item.title, item.code, item.spec);
+        }
+
+        function navigateLightbox(step) {
+            if (currentFilteredItems.length === 0) return;
+            activeLightboxIndex = (activeLightboxIndex + step + currentFilteredItems.length) % currentFilteredItems.length;
+            updateLightboxContent();
+        }
+
+        function closeLightbox() {
+            lightboxModal.classList.add("hidden");
+            lightboxModal.classList.remove("flex");
+            document.body.style.overflow = "";
+        }
+
+        lightboxModal.addEventListener("click", (e) => {
+            if (e.target === lightboxModal) closeLightbox();
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (lightboxModal.classList.contains("hidden")) return;
+            if (e.key === "Escape") closeLightbox();
+            if (e.key === "ArrowRight") navigateLightbox(1);
+            if (e.key === "ArrowLeft") navigateLightbox(-1);
+        });
+
+        // ==================== INITIALIZE PAGE ====================
+        renderCategoryMenus();
+        renderGalleryGrid();
+        document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
